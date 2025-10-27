@@ -1,0 +1,17 @@
+{
+	"ulid": "01K89ZAAQF2D25Q5RMSNAGEY30",
+	"minTime": 1761260374925,
+	"maxTime": 1761264000000,
+	"stats": {
+		"numSamples": 71067,
+		"numSeries": 101,
+		"numChunks": 593
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01K89ZAAQF2D25Q5RMSNAGEY30"
+		]
+	},
+	"version": 1
+}

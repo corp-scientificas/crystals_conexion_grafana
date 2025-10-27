@@ -1,0 +1,46 @@
+{
+  "__inputs": [],
+  "__requires": [
+    {"type": "grafana", "id": "grafana", "name": "Grafana", "version": "9.0.0"},
+    {"type": "panel", "id": "timeseries", "name": "Time series", "version": "9.0.0"}
+  ],
+  "title": "OPC UA Overview",
+  "timezone": "browser",
+  "schemaVersion": 37,
+  "version": 1,
+  "editable": true,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Valor Numero",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "crystals_value{alias=\"numero_valor\"}", "legendFormat": "{{alias}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Latencia Exporter (P90)",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "histogram_quantile(0.90, sum(rate(exporter_latency_seconds_bucket[5m])) by (le))", "legendFormat": "p90"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Errores (5m)",
+      "gridPos": {"x": 0, "y": 8, "w": 6, "h": 4},
+      "targets": [
+        {"expr": "increase(exporter_errors_total[5m])", "legendFormat": "errors"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Scrapes totales",
+      "gridPos": {"x": 6, "y": 8, "w": 6, "h": 4},
+      "targets": [
+        {"expr": "exporter_scrapes_total", "legendFormat": "scrapes"}
+      ]
+    }
+  ]
+}

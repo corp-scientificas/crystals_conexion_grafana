@@ -1,0 +1,22 @@
+# Ejemplo de configuración para el exporter OPC UA -> Prometheus
+# TTL de caché (segundos) para refrescar configuración (si se usara API externa)
+cache_ttl: 60
+# Endpoint OPC UA (usar el nombre del servicio en Docker Compose)
+opcua_endpoint: opc.tcp://server-opcua:4840
+# Timeout de sesión OPC UA (segundos)
+opcua_timeout: 5
+# Conexiones paralelas (pool de workers para lecturas)
+worker_pool: 4
+# Frecuencia de lectura (segundos)
+read_interval: 2
+# Lista de TAGs (NodeIds) habilitados
+# Cada tag debe tener metadata para labels
+# labels estándar: ingenio, proceso, alias, unidad
+# alias se usará como parte final del nombre de la métrica si se desea
+# La métrica se expondrá como crystals_value{ingenio="...", proceso="...", alias="...", unidad="..."}
+tags:
+  - node_id: ns=2;s=Numero.Valor
+    ingenio: demo
+    proceso: general
+    alias: numero_valor
+    unidad: unidad

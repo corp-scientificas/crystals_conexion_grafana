@@ -1,0 +1,5 @@
+# Formato file_sd_configs: lista de grupos con targets y labels
+- targets:
+  - opcua-exporter:9100
+  labels:
+    grupo: base

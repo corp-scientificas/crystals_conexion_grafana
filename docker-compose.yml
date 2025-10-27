@@ -1,0 +1,95 @@
+version: "3.9"
+services:
+  opcua-server:
+    image: opcua-server:latest
+    container_name: server-opcua
+    ports:
+      - "4840:4840"
+    networks:
+      - mi_red
+    healthcheck:
+      test: ["CMD-SHELL", "python - << 'PY'\nimport socket\ns=socket.socket()\ns.settimeout(1)\ns.connect(('127.0.0.1',4840))\nprint('ok')\nPY"]
+      interval: 3s
+      timeout: 1s
+      retries: 10
+      start_period: 2s
+
+  middleware:
+    image: api-middleware:latest
+    container_name: api-middleware
+    environment:
+      # Debe definir TIMESCALE_URL en su entorno o un archivo .env al correr compose
+      TIMESCALE_URL: ${TIMESCALE_URL:-postgres://user:pass@host:5432/db?sslmode=disable}
+      OPCUA_ENDPOINT: opc.tcp://server-opcua:4840
+      LISTEN_CHANNEL: crystals_results
+    depends_on:
+      opcua-server:
+        condition: service_healthy
+    networks:
+      - mi_red
+    restart: unless-stopped
+
+  exporter:
+    image: api-metrics:latest
+    container_name: api-metrics
+    environment:
+      CONFIG: /app/config.yaml
+    depends_on:
+      opcua-server:
+        condition: service_healthy
+    ports:
+      - "9100:9100"
+    networks:
+      - mi_red
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+      - ./monitoring/prometheus/file_sd:/etc/prometheus/file_sd:ro
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.enable-lifecycle
+    ports:
+      - "9091:9090"
+    networks:
+      - mi_red
+    depends_on:
+      - exporter
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: alertmanager
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "9093:9093"
+    networks:
+      - mi_red
+    depends_on:
+      - prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    environment:
+      GF_PATHS_PROVISIONING: /etc/grafana/provisioning
+    volumes:
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    networks:
+      - mi_red
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+networks:
+  mi_red:
+    external: true
