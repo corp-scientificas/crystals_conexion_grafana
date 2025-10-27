@@ -1,0 +1,104 @@
+# ========================================
+# TIMESCALE DOCKER - .gitignore
+# ========================================
+
+# === ARCHIVOS DE CONFIGURACIÓN SENSIBLES ===
+.env
+.env.local
+.env.production
+*.env
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.log
+
+# === ENTORNOS VIRTUALES ===
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# === IDE / EDITORES ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# === JUPYTER NOTEBOOK ===
+.ipynb_checkpoints/
+*.ipynb
+
+# === DOCKER ===
+*.log
+docker-compose.override.yml
+
+# === TIMESCALEDB / POSTGRESQL ===
+data/
+*.sql.backup
+*.dump
+*.pgdata
+
+# === OPC-UA ===
+# Certificados y claves privadas
+*.pem
+*.der
+*.crt
+*.key
+certificates/
+pki/
+
+# === PROMETHEUS / GRAFANA ===
+monitoring/prometheus/data/
+monitoring/grafana/data/
+*.db
+
+# === TEMPORAL / CACHE ===
+*.tmp
+*.temp
+.cache/
+tmp/
+temp/
+
+# === BACKUPS ===
+*.backup
+*.bak
+backups/
+
+# === LOGS ===
+logs/
+*.log
+*.out
+
+# === SISTEMA OPERATIVO ===
+Thumbs.db
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# === MANTENER ARCHIVOS EJEMPLO ===
+!.env.example
+!config.example.yaml
