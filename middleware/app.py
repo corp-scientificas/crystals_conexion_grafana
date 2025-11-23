@@ -5,6 +5,7 @@ import json
 import time
 from opcua import Client, ua
 from datetime import datetime
+from psycopg2.extras import RealDictCursor
 
 # ========================================
 # CONFIGURACIÓN DESDE VARIABLES DE ENTORNO
@@ -16,10 +17,10 @@ try:
 except ImportError:
     print("⚠️  python-dotenv no instalado. Usando variables de entorno del sistema.")
 
-# Conexión a TimescaleDB
+# Conexión a Supabase
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgres://tsdbadmin:Soporte!2025@v9wsmf1s92.o8k9nsb5pv.tsdb.cloud.timescale.com:32450/tsdb?sslmode=require"
+    "postgres://postgres.iwmrkcuuhvygchesovwl:Soporte!2025@aws-1-us-east-1.pooler.supabase.com:5432/postgres?sslmode=require"
 )
 
 # Configuración de reintentos
@@ -140,17 +141,36 @@ NODE_MAP = {
         "historic_report_id": "ns=2;s=analysis_results.historic_report_id"
     }
     # Nota: analysis_data eliminada - no se usa en producción
-    # Solo se mantienen las 6 tablas principales: numero, analysis_categories, 
+    # Solo se mantienen las 6 tablas principales: numero, analysis_categories,
     # historic_analysis_data, historic_reports, laboratory_data, analysis_results
-    # 
-    # Los chunks de TimescaleDB se mapean automáticamente vía get_table_mapping():
-    # - _hyper_2_X_chunk  -> numero (hypertable_id=2)
-    # - _hyper_12_X_chunk -> analysis_categories (hypertable_id=12)
-    # - _hyper_17_X_chunk -> historic_analysis_data (hypertable_id=17)
-    # - _hyper_20_X_chunk -> laboratory_data (hypertable_id=20)
-    # - _hyper_24_X_chunk -> historic_reports (hypertable_id=24)
-    # - _hyper_26_X_chunk -> analysis_results (hypertable_id=26)
 }
+
+# Variable global para almacenar el factory actual
+CURRENT_FACTORY = None
+PARTITION_SUFFIX = None
+
+def get_first_factory():
+    """Obtiene el primer factory de la base de datos"""
+    try:
+        temp_conn = psycopg2.connect(DATABASE_URL)
+        cursor = temp_conn.cursor(cursor_factory=RealDictCursor)
+        cursor.execute("SELECT id, code, name FROM factory ORDER BY id LIMIT 1;")
+        factory = cursor.fetchone()
+        cursor.close()
+        temp_conn.close()
+        
+        if factory:
+            return dict(factory)
+        else:
+            print("⚠️  No se encontró ningún factory en la base de datos")
+            return None
+    except Exception as e:
+        print(f"❌ Error obteniendo factory: {e}")
+        return None
+
+def get_partition_table_name(base_table_name, factory_id):
+    """Genera el nombre de la tabla particionada basado en factory_id"""
+    return f"{base_table_name}_p{factory_id}"
 
 def safe_convert_value(value):
     """Convierte valores de forma segura para OPC UA con preservación de tipos"""
@@ -191,33 +211,11 @@ def safe_convert_value(value):
     return str(value)
 
 def get_table_mapping(tabla):
-    """Obtiene el mapeo de nodos para una tabla, detectando chunks automáticamente"""
-    # Si la tabla está en NODE_MAP, usarla directamente
+    """Obtiene el mapeo de nodos para una tabla"""
+    # Buscar directamente en NODE_MAP
     if tabla in NODE_MAP:
         return NODE_MAP[tabla]
-    
-    # Si es un chunk desconocido (_hyper_X_Y_chunk), intentar mapear a la tabla principal
-    if tabla.startswith("_hyper_") and tabla.endswith("_chunk"):
-        # Extraer el hypertable_id (número después de _hyper_)
-        parts = tabla.split("_")
-        if len(parts) >= 3:
-            hypertable_id = parts[2]
-            
-            # Mapeo de hypertable_id a tabla principal (6 tablas)
-            hypertable_mapping = {
-                "2": "numero",
-                "12": "analysis_categories",
-                "17": "historic_analysis_data",
-                "20": "laboratory_data",
-                "24": "historic_reports",
-                "26": "analysis_results"
-            }
-            
-            tabla_principal = hypertable_mapping.get(hypertable_id)
-            if tabla_principal and tabla_principal in NODE_MAP:
-                print(f"  ℹ️  Chunk '{tabla}' mapeado automáticamente a '{tabla_principal}'")
-                return NODE_MAP[tabla_principal]
-    
+
     return None
 
 def update_opcua_node(client, node_id, value):
@@ -232,15 +230,23 @@ def update_opcua_node(client, node_id, value):
         return False
 
 def process_table_event(client, payload):
-    """Procesa un evento de una tabla específica"""
+    """Procesa un evento de una tabla específica, manejando particiones"""
     try:
         tabla = payload.get("tabla")
         valores = payload.get("valores", {})
         
-        # Usar mapeo automático de chunks
-        table_nodes = get_table_mapping(tabla)
+        # Si la tabla viene con sufijo de partición (ej: laboratory_data_p1)
+        # extraer el nombre base
+        base_table_name = tabla
+        if "_p" in tabla and tabla.split("_p")[-1].isdigit():
+            parts = tabla.rsplit("_p", 1)
+            base_table_name = parts[0]
+            print(f"📦 Tabla particionada detectada: {tabla} (base: {base_table_name})")
+        
+        # Usar mapeo automático de chunks con el nombre base
+        table_nodes = get_table_mapping(base_table_name)
         if not table_nodes:
-            print(f"⚠️  Tabla '{tabla}' no configurada en NODE_MAP")
+            print(f"⚠️  Tabla '{base_table_name}' no configurada en NODE_MAP")
             return 0
         
         updates_successful = 0
@@ -260,7 +266,7 @@ def process_table_event(client, payload):
                 else:
                     print(f"  ❌ {tabla}.{campo} = {valor} → {node_id}")
             else:
-                print(f"  ⏭️  Campo '{campo}' no mapeado para tabla '{tabla}'")
+                print(f"  ⏭️  Campo '{campo}' no mapeado para tabla '{base_table_name}'")
         
         return updates_successful
     except Exception as e:
@@ -268,7 +274,7 @@ def process_table_event(client, payload):
         return 0
 
 def reconnect_database():
-    """Reconecta a la base de datos TimescaleDB"""
+    """Reconecta a la base de datos PostgreSQL/Supabase"""
     global conn, cursor
     try:
         if cursor:
@@ -286,7 +292,7 @@ def reconnect_database():
     conn.set_isolation_level(psycopg2.extensions.ISOLATION_LEVEL_AUTOCOMMIT)
     cursor = conn.cursor()
     cursor.execute(f"LISTEN {LISTEN_CHANNEL};")
-    print(f"🔔 Re-conectado a TimescaleDB y escuchando '{LISTEN_CHANNEL}'")
+    print(f"🔔 Re-conectado a PostgreSQL/Supabase y escuchando '{LISTEN_CHANNEL}'")
 
 def reconnect_opcua():
     """Reconecta al servidor OPC UA"""
@@ -301,16 +307,82 @@ def reconnect_opcua():
     opcua_client.connect()
     print(f"🔗 Re-conectado a OPC UA en {OPCUA_ENDPOINT}")
 
+def load_initial_data_from_partition(client, table_name, factory_id):
+    """Carga los datos iniciales de una partición específica y actualiza los nodos OPC UA"""
+    try:
+        partition_table = get_partition_table_name(table_name, factory_id)
+        
+        temp_conn = psycopg2.connect(DATABASE_URL)
+        cursor = temp_conn.cursor(cursor_factory=RealDictCursor)
+        
+        # Obtener el último registro de la partición (ordenar por id en lugar de time)
+        query = f"SELECT * FROM {partition_table} ORDER BY id DESC LIMIT 1;"
+        cursor.execute(query)
+        result = cursor.fetchone()
+        
+        cursor.close()
+        temp_conn.close()
+        
+        if result:
+            data = dict(result)
+            table_nodes = get_table_mapping(table_name)
+            
+            if table_nodes:
+                updates = 0
+                print(f"  📥 Cargando datos de {partition_table}...")
+                
+                for campo, valor in data.items():
+                    if valor is not None and campo in table_nodes:
+                        node_id = table_nodes[campo]
+                        if update_opcua_node(client, node_id, valor):
+                            updates += 1
+                
+                print(f"  ✅ {updates} campos actualizados desde {partition_table}")
+                return updates
+        else:
+            print(f"  ⚠️  No hay datos en {partition_table}")
+            return 0
+            
+    except Exception as e:
+        print(f"  ❌ Error cargando datos de {table_name}: {e}")
+        return 0
+
 # Inicialización
 print("🚀 MIDDLEWARE MULTI-TABLA LOCAL INICIANDO...")
 print(f"🗄️  Base de datos: {DATABASE_URL[:50]}...")
 print(f"🔗 OPC UA LOCAL: {OPCUA_ENDPOINT}")
 print(f"📻 Canal: {LISTEN_CHANNEL}")
-print(f"📊 Configurado para {len(NODE_MAP)} tablas:")
-for table, columns in NODE_MAP.items():
-    print(f"   - {table}: {len(columns)} columnas")
 
-# Establecer conexión inicial a TimescaleDB
+# Obtener el primer factory
+print("\n🏭 Obteniendo información de factory...")
+CURRENT_FACTORY = get_first_factory()
+
+if CURRENT_FACTORY:
+    factory_id = CURRENT_FACTORY['id']
+    factory_code = CURRENT_FACTORY['code']
+    factory_name = CURRENT_FACTORY.get('name', 'N/A')
+    PARTITION_SUFFIX = f"p{factory_id}"
+    
+    print(f"✅ Factory seleccionado:")
+    print(f"   - ID: {factory_id}")
+    print(f"   - Code: {factory_code}")
+    print(f"   - Name: {factory_name}")
+    print(f"   - Sufijo de partición: {PARTITION_SUFFIX}")
+    print(f"\n📊 Las tablas se leerán de particiones con sufijo '_{PARTITION_SUFFIX}'")
+    print(f"   Ejemplo: laboratory_data → laboratory_data_{PARTITION_SUFFIX}")
+else:
+    print("⚠️  ADVERTENCIA: No se pudo obtener factory. Usando tablas sin particionar.")
+    PARTITION_SUFFIX = None
+
+print(f"\n📊 Configurado para {len(NODE_MAP)} tablas:")
+for table, columns in NODE_MAP.items():
+    if PARTITION_SUFFIX:
+        partition_table = f"{table}_{PARTITION_SUFFIX}"
+        print(f"   - {table} → {partition_table}: {len(columns)} columnas")
+    else:
+        print(f"   - {table}: {len(columns)} columnas")
+
+# Establecer conexión inicial a PostgreSQL/Supabase
 conn = psycopg2.connect(DATABASE_URL)
 conn.set_isolation_level(psycopg2.extensions.ISOLATION_LEVEL_AUTOCOMMIT)
 cursor = conn.cursor()
@@ -321,6 +393,19 @@ print(f"🔔 Escuchando eventos en canal '{LISTEN_CHANNEL}'...")
 opcua_client = Client(OPCUA_ENDPOINT, timeout=OPCUA_TIMEOUT)
 opcua_client.connect()
 print("✅ Conectado al servidor OPC UA LOCAL")
+
+# Cargar datos iniciales de las particiones si hay factory configurado
+if CURRENT_FACTORY and PARTITION_SUFFIX:
+    print(f"\n🔄 Cargando datos iniciales de particiones (factory_id={CURRENT_FACTORY['id']})...")
+    total_initial_updates = 0
+    
+    for table_name in NODE_MAP.keys():
+        if table_name != "numero":  # Saltar tabla de prueba
+            updates = load_initial_data_from_partition(opcua_client, table_name, CURRENT_FACTORY['id'])
+            total_initial_updates += updates
+    
+    print(f"✅ Carga inicial completada: {total_initial_updates} nodos actualizados\n")
+
 print("🎯 Sistema listo para procesar eventos multi-tabla")
 
 # Loop principal

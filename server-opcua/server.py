@@ -124,18 +124,8 @@ NODE_STRUCTURE = {
         "pct_powder": {"type": ua.VariantType.Float, "initial": 0.0},
         "historic_report_id": {"type": ua.VariantType.Int64, "initial": 0}
     }
-    # 
-    # NOTA: Solo 6 tablas principales definidas
-    # Los chunks de TimescaleDB NO necesitan definirse explícitamente aquí
-    # El middleware los mapea automáticamente a las tablas principales
     #
-    # Mapeo automático de chunks:
-    # - _hyper_2_X_chunk  -> numero (hypertable_id=2)
-    # - _hyper_12_X_chunk -> analysis_categories (hypertable_id=12)
-    # - _hyper_17_X_chunk -> historic_analysis_data (hypertable_id=17)
-    # - _hyper_20_X_chunk -> laboratory_data (hypertable_id=20)
-    # - _hyper_24_X_chunk -> historic_reports (hypertable_id=24)
-    # - _hyper_26_X_chunk -> analysis_results (hypertable_id=26)
+    # NOTA: Solo 6 tablas principales definidas
 }
 
 print("🚀 INICIANDO SERVIDOR OPC UA MULTI-TABLA...")

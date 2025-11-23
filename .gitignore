@@ -1,5 +1,5 @@
 # ========================================
-# TIMESCALE DOCKER - .gitignore
+# SUPABASE DOCKER - .gitignore
 # ========================================
 
 # === ARCHIVOS DE CONFIGURACIÓN SENSIBLES ===
@@ -56,7 +56,7 @@ venv.bak/
 *.log
 docker-compose.override.yml
 
-# === TIMESCALEDB / POSTGRESQL ===
+# === SUPABASE / POSTGRESQL ===
 data/
 *.sql.backup
 *.dump
