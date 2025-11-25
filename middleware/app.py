@@ -145,28 +145,55 @@ NODE_MAP = {
     # historic_analysis_data, historic_reports, laboratory_data, analysis_results
 }
 
-# Variable global para almacenar el factory actual
-CURRENT_FACTORY = None
-PARTITION_SUFFIX = None
+# ========================================
+# VARIABLES GLOBALES MULTI-FÁBRICA
+# ========================================
+ALL_FACTORIES = []
+FACTORY_NODE_MAPS = {}  # {factory_code: {tabla: {campo: node_id}}}
 
-def get_first_factory():
-    """Obtiene el primer factory de la base de datos"""
-    try:
-        temp_conn = psycopg2.connect(DATABASE_URL)
-        cursor = temp_conn.cursor(cursor_factory=RealDictCursor)
-        cursor.execute("SELECT id, code, name FROM factory ORDER BY id LIMIT 1;")
-        factory = cursor.fetchone()
-        cursor.close()
-        temp_conn.close()
+def get_all_factories():
+    """Obtiene todas las fábricas de la base de datos"""
+    temp_conn = psycopg2.connect(DATABASE_URL)
+    cursor = temp_conn.cursor(cursor_factory=RealDictCursor)
+    cursor.execute("SELECT id, code, name FROM factory ORDER BY id;")
+    factories = cursor.fetchall()
+    cursor.close()
+    temp_conn.close()
+    return [dict(factory) for factory in factories]
+
+def create_node_map_for_factory(factory_code):
+    """Crea un NODE_MAP con prefijo de código de fábrica
+    Ejemplo: ns=2;s=ALTA.laboratory_data.bx_masa_c
+    """
+    factory_node_map = {}
+    
+    for table_name, columns in NODE_MAP.items():
+        factory_node_map[table_name] = {}
+        for column_name, node_id in columns.items():
+            # Cambiar: ns=2;s=table.column → ns=2;s=CODE.table.column
+            new_node_id = node_id.replace("ns=2;s=", f"ns=2;s={factory_code}.")
+            factory_node_map[table_name][column_name] = new_node_id
+    
+    return factory_node_map
+
+def build_factory_node_maps():
+    """Construye NODE_MAPs para todas las fábricas"""
+    global ALL_FACTORIES, FACTORY_NODE_MAPS
+    
+    ALL_FACTORIES = get_all_factories()
+    
+    print(f"\n🏭 Construyendo NODE_MAPs para {len(ALL_FACTORIES)} fábrica(s)...")
+    
+    for factory in ALL_FACTORIES:
+        factory_code = factory['code']
+        FACTORY_NODE_MAPS[factory_code] = create_node_map_for_factory(factory_code)
         
-        if factory:
-            return dict(factory)
-        else:
-            print("⚠️  No se encontró ningún factory en la base de datos")
-            return None
-    except Exception as e:
-        print(f"❌ Error obteniendo factory: {e}")
-        return None
+        # Contar nodos
+        node_count = sum(len(columns) for columns in FACTORY_NODE_MAPS[factory_code].values())
+        print(f"   ✅ {factory_code} (ID={factory['id']}, {factory['name']}): {node_count} nodos")
+    
+    total_nodes = len(ALL_FACTORIES) * 92
+    print(f"\n📊 Total de nodos OPC UA a monitorear: {total_nodes} ({len(ALL_FACTORIES)} fábricas × 92 campos)")
 
 def get_partition_table_name(base_table_name, factory_id):
     """Genera el nombre de la tabla particionada basado en factory_id"""
@@ -210,12 +237,12 @@ def safe_convert_value(value):
     # Para otros tipos complejos, convertir a string como último recurso
     return str(value)
 
-def get_table_mapping(tabla):
-    """Obtiene el mapeo de nodos para una tabla"""
-    # Buscar directamente en NODE_MAP
-    if tabla in NODE_MAP:
-        return NODE_MAP[tabla]
-
+def get_table_mapping(tabla, factory_code):
+    """Obtiene el mapeo de nodos para una tabla y fábrica específica"""
+    if factory_code in FACTORY_NODE_MAPS:
+        factory_node_map = FACTORY_NODE_MAPS[factory_code]
+        if tabla in factory_node_map:
+            return factory_node_map[tabla]
     return None
 
 def update_opcua_node(client, node_id, value):
@@ -230,31 +257,45 @@ def update_opcua_node(client, node_id, value):
         return False
 
 def process_table_event(client, payload):
-    """Procesa un evento de una tabla específica, manejando particiones"""
+    """Procesa un evento de una tabla específica, manejando particiones multi-fábrica"""
     try:
         tabla = payload.get("tabla")
         valores = payload.get("valores", {})
         
-        # Si la tabla viene con sufijo de partición (ej: laboratory_data_p1)
-        # extraer el nombre base
+        # Extraer nombre base y factory_id de la partición
+        # Ejemplo: laboratory_data_p1 → base=laboratory_data, factory_id=1
         base_table_name = tabla
+        factory_id = None
+        
         if "_p" in tabla and tabla.split("_p")[-1].isdigit():
             parts = tabla.rsplit("_p", 1)
             base_table_name = parts[0]
-            print(f"📦 Tabla particionada detectada: {tabla} (base: {base_table_name})")
+            factory_id = int(parts[1])
+            print(f"📦 Tabla particionada: {tabla} (base: {base_table_name}, factory_id: {factory_id})")
         
-        # Usar mapeo automático de chunks con el nombre base
-        table_nodes = get_table_mapping(base_table_name)
+        # Buscar el código de fábrica
+        factory_code = None
+        for factory in ALL_FACTORIES:
+            if factory['id'] == factory_id:
+                factory_code = factory['code']
+                break
+        
+        if not factory_code:
+            print(f"⚠️  Factory ID {factory_id} no encontrado")
+            return 0
+        
+        # Obtener mapeo de nodos para esta fábrica
+        table_nodes = get_table_mapping(base_table_name, factory_code)
         if not table_nodes:
-            print(f"⚠️  Tabla '{base_table_name}' no configurada en NODE_MAP")
+            print(f"⚠️  Tabla '{base_table_name}' no configurada para factory '{factory_code}'")
             return 0
         
         updates_successful = 0
         
-        print(f"📋 Procesando tabla '{tabla}' con {len(valores)} campos")
+        print(f"📋 Procesando '{tabla}' (Factory: {factory_code}) - {len(valores)} campos")
         
         for campo, valor in valores.items():
-            # SALTAR campos NULL/None - no sobrescribir valores existentes
+            # SALTAR campos NULL/None
             if valor is None:
                 continue
                 
@@ -262,15 +303,15 @@ def process_table_event(client, payload):
                 node_id = table_nodes[campo]
                 if update_opcua_node(client, node_id, valor):
                     updates_successful += 1
-                    print(f"  ✅ {tabla}.{campo} = {valor} → {node_id}")
+                    print(f"  ✅ {factory_code}.{base_table_name}.{campo} = {valor}")
                 else:
-                    print(f"  ❌ {tabla}.{campo} = {valor} → {node_id}")
+                    print(f"  ❌ Error actualizando {factory_code}.{base_table_name}.{campo}")
             else:
-                print(f"  ⏭️  Campo '{campo}' no mapeado para tabla '{base_table_name}'")
+                print(f"  ⏭️  Campo '{campo}' no mapeado")
         
         return updates_successful
     except Exception as e:
-        print(f"❌ Error procesando evento de tabla: {e}")
+        print(f"❌ Error procesando evento: {e}")
         return 0
 
 def reconnect_database():
@@ -307,7 +348,7 @@ def reconnect_opcua():
     opcua_client.connect()
     print(f"🔗 Re-conectado a OPC UA en {OPCUA_ENDPOINT}")
 
-def load_initial_data_from_partition(client, table_name, factory_id):
+def load_initial_data_from_partition(client, table_name, factory_id, factory_code):
     """Carga los datos iniciales de una partición específica y actualiza los nodos OPC UA"""
     try:
         partition_table = get_partition_table_name(table_name, factory_id)
@@ -315,7 +356,7 @@ def load_initial_data_from_partition(client, table_name, factory_id):
         temp_conn = psycopg2.connect(DATABASE_URL)
         cursor = temp_conn.cursor(cursor_factory=RealDictCursor)
         
-        # Obtener el último registro de la partición (ordenar por id en lugar de time)
+        # Obtener el último registro de la partición
         query = f"SELECT * FROM {partition_table} ORDER BY id DESC LIMIT 1;"
         cursor.execute(query)
         result = cursor.fetchone()
@@ -325,11 +366,11 @@ def load_initial_data_from_partition(client, table_name, factory_id):
         
         if result:
             data = dict(result)
-            table_nodes = get_table_mapping(table_name)
+            table_nodes = get_table_mapping(table_name, factory_code)
             
             if table_nodes:
                 updates = 0
-                print(f"  📥 Cargando datos de {partition_table}...")
+                print(f"  📥 Cargando {partition_table} (Factory: {factory_code})...")
                 
                 for campo, valor in data.items():
                     if valor is not None and campo in table_nodes:
@@ -344,69 +385,55 @@ def load_initial_data_from_partition(client, table_name, factory_id):
             return 0
             
     except Exception as e:
-        print(f"  ❌ Error cargando datos de {table_name}: {e}")
+        print(f"  ❌ Error cargando {table_name} (Factory: {factory_code}): {e}")
         return 0
 
-# Inicialización
-print("🚀 MIDDLEWARE MULTI-TABLA LOCAL INICIANDO...")
+# ========================================
+# INICIALIZACIÓN SISTEMA MULTI-FÁBRICA
+# ========================================
+print("🚀 MIDDLEWARE MULTI-FÁBRICA INICIANDO...")
 print(f"🗄️  Base de datos: {DATABASE_URL[:50]}...")
-print(f"🔗 OPC UA LOCAL: {OPCUA_ENDPOINT}")
+print(f"🔗 OPC UA: {OPCUA_ENDPOINT}")
 print(f"📻 Canal: {LISTEN_CHANNEL}")
 
-# Obtener el primer factory
-print("\n🏭 Obteniendo información de factory...")
-CURRENT_FACTORY = get_first_factory()
+# Construir NODE_MAPs para todas las fábricas
+build_factory_node_maps()
 
-if CURRENT_FACTORY:
-    factory_id = CURRENT_FACTORY['id']
-    factory_code = CURRENT_FACTORY['code']
-    factory_name = CURRENT_FACTORY.get('name', 'N/A')
-    PARTITION_SUFFIX = f"p{factory_id}"
-    
-    print(f"✅ Factory seleccionado:")
-    print(f"   - ID: {factory_id}")
-    print(f"   - Code: {factory_code}")
-    print(f"   - Name: {factory_name}")
-    print(f"   - Sufijo de partición: {PARTITION_SUFFIX}")
-    print(f"\n📊 Las tablas se leerán de particiones con sufijo '_{PARTITION_SUFFIX}'")
-    print(f"   Ejemplo: laboratory_data → laboratory_data_{PARTITION_SUFFIX}")
-else:
-    print("⚠️  ADVERTENCIA: No se pudo obtener factory. Usando tablas sin particionar.")
-    PARTITION_SUFFIX = None
+print(f"\n📊 Tablas configuradas: {len(NODE_MAP)}")
+for table_name in NODE_MAP.keys():
+    print(f"   - {table_name}")
 
-print(f"\n📊 Configurado para {len(NODE_MAP)} tablas:")
-for table, columns in NODE_MAP.items():
-    if PARTITION_SUFFIX:
-        partition_table = f"{table}_{PARTITION_SUFFIX}"
-        print(f"   - {table} → {partition_table}: {len(columns)} columnas")
-    else:
-        print(f"   - {table}: {len(columns)} columnas")
-
-# Establecer conexión inicial a PostgreSQL/Supabase
+# Establecer conexión a PostgreSQL/Supabase
 conn = psycopg2.connect(DATABASE_URL)
 conn.set_isolation_level(psycopg2.extensions.ISOLATION_LEVEL_AUTOCOMMIT)
 cursor = conn.cursor()
 cursor.execute(f"LISTEN {LISTEN_CHANNEL};")
-print(f"🔔 Escuchando eventos en canal '{LISTEN_CHANNEL}'...")
+print(f"\n🔔 Escuchando eventos en canal '{LISTEN_CHANNEL}'...")
 
 # Conexión al servidor OPC UA
 opcua_client = Client(OPCUA_ENDPOINT, timeout=OPCUA_TIMEOUT)
 opcua_client.connect()
-print("✅ Conectado al servidor OPC UA LOCAL")
+print("✅ Conectado al servidor OPC UA")
 
-# Cargar datos iniciales de las particiones si hay factory configurado
-if CURRENT_FACTORY and PARTITION_SUFFIX:
-    print(f"\n🔄 Cargando datos iniciales de particiones (factory_id={CURRENT_FACTORY['id']})...")
-    total_initial_updates = 0
+# Cargar datos iniciales de TODAS las particiones
+print(f"\n🔄 Cargando datos iniciales de todas las particiones...")
+total_initial_updates = 0
+
+for factory in ALL_FACTORIES:
+    factory_id = factory['id']
+    factory_code = factory['code']
+    factory_name = factory['name']
+    
+    print(f"\n  🏭 Fábrica: {factory_code} (ID={factory_id}, {factory_name})")
     
     for table_name in NODE_MAP.keys():
         if table_name != "numero":  # Saltar tabla de prueba
-            updates = load_initial_data_from_partition(opcua_client, table_name, CURRENT_FACTORY['id'])
+            updates = load_initial_data_from_partition(opcua_client, table_name, factory_id, factory_code)
             total_initial_updates += updates
-    
-    print(f"✅ Carga inicial completada: {total_initial_updates} nodos actualizados\n")
 
-print("🎯 Sistema listo para procesar eventos multi-tabla")
+print(f"\n✅ Carga inicial completada: {total_initial_updates} nodos actualizados")
+print(f"🎯 Sistema listo para procesar eventos de {len(ALL_FACTORIES)} fábrica(s)")
+
 
 # Loop principal
 try:

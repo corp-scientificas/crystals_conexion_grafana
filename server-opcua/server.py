@@ -1,9 +1,32 @@
 from opcua import Server, ua
 from datetime import datetime
 import time
+import os
+import psycopg2
+from psycopg2.extras import RealDictCursor
 
-# Configuración de tablas y nodos con tipos de datos correctos
-# Estructura: "tabla": {"columna": {"type": ua.VariantType, "initial": valor}}
+# ========================================
+# CONFIGURACIÓN BASE DE DATOS
+# ========================================
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgres://postgres.iwmrkcuuhvygchesovwl:Soporte!2025@aws-1-us-east-1.pooler.supabase.com:5432/postgres?sslmode=require"
+)
+
+def get_all_factories():
+    """Obtiene todas las fábricas de la base de datos"""
+    conn = psycopg2.connect(DATABASE_URL)
+    cursor = conn.cursor(cursor_factory=RealDictCursor)
+    cursor.execute("SELECT id, code, name FROM factory ORDER BY id;")
+    factories = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return [dict(factory) for factory in factories]
+
+# ========================================
+# ESTRUCTURA BASE DE NODOS (SIN PREFIJO)
+# ========================================
+# Esta estructura se replicará para cada fábrica con el prefijo CODE.
 NODE_STRUCTURE = {
     # Tabla de prueba simple
     "numero": {
@@ -124,72 +147,93 @@ NODE_STRUCTURE = {
         "pct_powder": {"type": ua.VariantType.Float, "initial": 0.0},
         "historic_report_id": {"type": ua.VariantType.Int64, "initial": 0}
     }
-    #
-    # NOTA: Solo 6 tablas principales definidas
 }
 
-print("🚀 INICIANDO SERVIDOR OPC UA MULTI-TABLA...")
+print("🚀 INICIANDO SERVIDOR OPC UA MULTI-FÁBRICA...")
+
+# Obtener todas las fábricas
+print("\n🏭 Consultando fábricas en base de datos...")
+ALL_FACTORIES = get_all_factories()
+print(f"✅ Se encontraron {len(ALL_FACTORIES)} fábrica(s):")
+for factory in ALL_FACTORIES:
+    print(f"   - ID={factory['id']}, Code={factory['code']}, Name={factory['name']}")
 
 # Inicializar servidor OPC UA
 server = Server()
 server.set_endpoint("opc.tcp://0.0.0.0:4840")
 server.set_security_policy([ua.SecurityPolicyType.NoSecurity])
-server.set_server_name("CrystalsMultiTableOPCUAServer")
+server.set_server_name("CrystalsMultiFactoryOPCUAServer")
 
 # Registrar espacio de nombres
 namespace = server.register_namespace("CrystalsNamespace")
-print(f"📝 Namespace registrado: {namespace}")
+print(f"\n📝 Namespace registrado: {namespace}")
 
 # Obtener nodo raíz de objetos
 objects = server.get_objects_node()
 
-# Crear estructura de nodos para todas las tablas
-created_nodes = {}
-node_values_cache = {}  # Cache para detectar cambios
+# ========================================
+# CREAR NODOS PARA TODAS LAS FÁBRICAS
+# ========================================
+created_nodes = {}  # {factory_code: {table_name: {column_name: node}}}
+node_values_cache = {}  # {factory_code: {table_name: {column_name: value}}}
 total_nodes = 0
 
-for table_name, columns in NODE_STRUCTURE.items():
-    print(f"\n📊 Creando nodos para tabla: {table_name}")
+for factory in ALL_FACTORIES:
+    factory_code = factory['code']
+    factory_id = factory['id']
+    factory_name = factory['name']
     
-    # Crear objeto para la tabla
-    table_obj = objects.add_object(namespace, table_name)
-    created_nodes[table_name] = {}
-    node_values_cache[table_name] = {}
+    print(f"\n🏭 Creando nodos para fábrica: {factory_code} (ID={factory_id}, {factory_name})")
     
-    for column_name, config in columns.items():
-        # Crear NodeId explícito: ns=2;s=table.column
-        node_id_string = f"{table_name}.{column_name}"
-        node_id = ua.NodeId(node_id_string, namespace)
+    created_nodes[factory_code] = {}
+    node_values_cache[factory_code] = {}
+    
+    for table_name, columns in NODE_STRUCTURE.items():
+        print(f"  📊 Tabla: {table_name}")
         
-        # Crear variable con tipo y valor inicial específicos
-        var = table_obj.add_variable(
-            node_id, 
-            column_name, 
-            config["initial"], 
-            config["type"]
-        )
-        var.set_writable()  # Hacer la variable escribible
+        # Crear objeto para la tabla de esta fábrica
+        # Ejemplo: ALTA_laboratory_data
+        factory_table_name = f"{factory_code}_{table_name}"
+        table_obj = objects.add_object(namespace, factory_table_name)
         
-        created_nodes[table_name][column_name] = var
-        # Inicializar cache con valor inicial
-        node_values_cache[table_name][column_name] = config["initial"]
-        total_nodes += 1
+        created_nodes[factory_code][table_name] = {}
+        node_values_cache[factory_code][table_name] = {}
         
-        print(f"  ✅ {node_id_string} → {var.nodeid} (tipo: {config['type'].name})")
+        for column_name, config in columns.items():
+            # Crear NodeId con prefijo de fábrica: ns=2;s=ALTA.table.column
+            node_id_string = f"{factory_code}.{table_name}.{column_name}"
+            node_id = ua.NodeId(node_id_string, namespace)
+            
+            # Crear variable con tipo y valor inicial
+            var = table_obj.add_variable(
+                node_id,
+                column_name,
+                config["initial"],
+                config["type"]
+            )
+            var.set_writable()
+            
+            created_nodes[factory_code][table_name][column_name] = var
+            node_values_cache[factory_code][table_name][column_name] = config["initial"]
+            total_nodes += 1
+        
+        print(f"    ✅ {len(columns)} campos creados")
 
 print(f"\n🎯 Resumen de creación:")
-print(f"   - Tablas configuradas: {len(NODE_STRUCTURE)}")
-print(f"   - Nodos creados: {total_nodes}")
+print(f"   - Fábricas: {len(ALL_FACTORIES)}")
+print(f"   - Tablas por fábrica: {len(NODE_STRUCTURE)}")
+print(f"   - Nodos totales: {total_nodes} ({len(ALL_FACTORIES)} × {total_nodes // len(ALL_FACTORIES)} campos)")
 print(f"   - Endpoint: opc.tcp://0.0.0.0:4840")
 print(f"   - Namespace: {namespace}")
-print(f"   - Seguridad: None (desarrollo)")
 
 # Iniciar servidor
 server.start()
-print("\n✅ Servidor OPC UA multi-tabla iniciado correctamente")
+print("\n✅ Servidor OPC UA multi-fábrica iniciado correctamente")
 
+# ========================================
+# MONITOREO DE CAMBIOS EN TIEMPO REAL
+# ========================================
 try:
-    # Bucle de monitoreo con detección de cambios en tiempo real
     print("\n🔍 Iniciando monitoreo activo de cambios...")
     print("💡 Los cambios se mostrarán en TIEMPO REAL cuando ocurran\n")
     
@@ -202,54 +246,55 @@ try:
         timestamp = datetime.now()
         changes_in_this_cycle = []
         
-        # Revisar TODOS los nodos en cada ciclo para detectar cambios
-        for table_name, table_nodes in created_nodes.items():
-            for column_name, node in table_nodes.items():
-                try:
-                    current_value = node.get_value()
-                    cached_value = node_values_cache[table_name][column_name]
-                    
-                    # Detectar si el valor cambió
-                    if current_value != cached_value:
-                        changes_detected += 1
-                        # Actualizar cache
-                        node_values_cache[table_name][column_name] = current_value
+        # Revisar TODOS los nodos de TODAS las fábricas
+        for factory_code, factory_tables in created_nodes.items():
+            for table_name, table_nodes in factory_tables.items():
+                for column_name, node in table_nodes.items():
+                    try:
+                        current_value = node.get_value()
+                        cached_value = node_values_cache[factory_code][table_name][column_name]
                         
-                        # Formatear valor para mostrar
-                        if isinstance(current_value, float):
-                            value_str = f"{current_value:.2f}"
-                        else:
-                            value_str = str(current_value)
-                        
-                        # Registrar cambio
-                        change_info = {
-                            "table": table_name,
-                            "column": column_name,
-                            "old_value": cached_value,
-                            "new_value": current_value,
-                            "value_str": value_str
-                        }
-                        changes_in_this_cycle.append(change_info)
-                        
-                except Exception as e:
-                    # Ignorar errores de lectura silenciosamente
-                    pass
+                        # Detectar cambio
+                        if current_value != cached_value:
+                            changes_detected += 1
+                            # Actualizar cache
+                            node_values_cache[factory_code][table_name][column_name] = current_value
+                            
+                            # Formatear valor
+                            if isinstance(current_value, float):
+                                value_str = f"{current_value:.2f}"
+                            else:
+                                value_str = str(current_value)
+                            
+                            # Registrar cambio
+                            change_info = {
+                                "factory": factory_code,
+                                "table": table_name,
+                                "column": column_name,
+                                "old_value": cached_value,
+                                "new_value": current_value,
+                                "value_str": value_str
+                            }
+                            changes_in_this_cycle.append(change_info)
+                            
+                    except Exception as e:
+                        # Ignorar errores silenciosamente
+                        pass
         
-        # Mostrar cambios detectados EN TIEMPO REAL
+        # Mostrar cambios EN TIEMPO REAL
         if changes_in_this_cycle:
             print(f"\n🔔 [{timestamp.strftime('%H:%M:%S')}] ¡CAMBIOS DETECTADOS!")
             print("━" * 70)
             for change in changes_in_this_cycle:
                 old_val = change['old_value']
-                new_val = change['new_value']
                 
-                # Formatear valores anteriores
+                # Formatear valor anterior
                 if isinstance(old_val, float):
                     old_str = f"{old_val:.2f}"
                 else:
                     old_str = str(old_val)
                 
-                print(f"  � {change['table']}.{change['column']}")
+                print(f"  🏭 {change['factory']}.{change['table']}.{change['column']}")
                 print(f"     Anterior: {old_str} → Nuevo: {change['value_str']}")
             
             print(f"\n✅ Total de cambios en este ciclo: {len(changes_in_this_cycle)}")
@@ -260,20 +305,17 @@ try:
         if (timestamp - last_report_time).seconds >= 120:
             print(f"\n📊 [{timestamp.strftime('%H:%M:%S')}] Reporte de estado:")
             print(f"   ⏱️  Tiempo activo: ~{monitor_count * 2} segundos")
-            print(f"   🔄 Cambios detectados: {changes_detected}")
-            print(f"   📡 Nodos monitoreados: {total_nodes}")
-            print(f"   ✅ Servidor funcionando correctamente")
+            print(f"   🔄 Total de cambios detectados: {changes_detected}")
+            print(f"   🏭 Fábricas monitoreadas: {len(ALL_FACTORIES)}")
+            print(f"   📊 Nodos totales: {total_nodes}")
             last_report_time = timestamp
         
-        time.sleep(2)  # Revisar cada 2 segundos para mejor respuesta
-        
+        # Esperar 2 segundos antes del próximo ciclo
+        time.sleep(2)
+
 except KeyboardInterrupt:
-    print(f"\n🛑 Señal de interrupción recibida...")
-    print(f"   Iteraciones de monitoreo: {monitor_count}")
-    print(f"   Tiempo activo: ~{monitor_count * 5} segundos")
-    
+    print("\n\n🛑 Cerrando servidor OPC UA...")
 finally:
-    print("🔧 Deteniendo servidor OPC UA...")
     server.stop()
-    print("✅ Servidor OPC UA detenido correctamente")
-    print("👋 ¡Hasta luego!")
+    print("✅ Servidor cerrado correctamente")
+    print(f"📊 Total de cambios procesados: {changes_detected}")

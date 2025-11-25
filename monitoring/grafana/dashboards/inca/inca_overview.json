@@ -1,0 +1,2480 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 8,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "expr": "inca_laboratory_data_pza_licor",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Licor",
+          "refId": "A"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_sirope",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Sirope",
+          "refId": "B"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_refino",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Masa Refino",
+          "refId": "C"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_magma_b",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Magma B",
+          "refId": "D"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_meladura",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Meladura",
+          "refId": "E"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_a",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Masa A",
+          "refId": "F"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_lavado_a",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Lavado A",
+          "refId": "G"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_nutsch_a",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Nutsch A",
+          "refId": "H"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_magma_c",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Magma C",
+          "refId": "I"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_miel_a",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Miel A",
+          "refId": "J"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_b",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Masa B",
+          "refId": "K"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_nutsch_b",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Nutsch B",
+          "refId": "L"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_cr_des",
+          "instant": false,
+          "legendFormat": "[INCA] PZA CR Des",
+          "refId": "M"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_miel_b",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Miel B",
+          "refId": "N"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_c",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Masa C",
+          "refId": "O"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_nutsch_c",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Nutsch C",
+          "refId": "P"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_miel_final",
+          "instant": false,
+          "legendFormat": "[INCA] PZA Miel Final",
+          "refId": "Q"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_c",
+          "instant": false,
+          "legendFormat": "[INCA] BX Masa C",
+          "refId": "R"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_cristal_des",
+          "instant": false,
+          "legendFormat": "[INCA] BX Cristal Des",
+          "refId": "S"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_nutsch_c",
+          "instant": false,
+          "legendFormat": "[INCA] BX Nutsch C",
+          "refId": "T"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_b",
+          "instant": false,
+          "legendFormat": "[INCA] BX Masa B",
+          "refId": "U"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_a",
+          "instant": false,
+          "legendFormat": "[INCA] BX Masa A",
+          "refId": "V"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_magma_b",
+          "instant": false,
+          "legendFormat": "[INCA] BX Magma B",
+          "refId": "W"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_refino",
+          "instant": false,
+          "legendFormat": "[INCA] BX Masa Refino",
+          "refId": "X"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_magma_c",
+          "instant": false,
+          "legendFormat": "[INCA] BX Magma C",
+          "refId": "Y"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_miel_final",
+          "instant": false,
+          "legendFormat": "[INCA] BX Miel Final",
+          "refId": "Z"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_nutsch_b",
+          "instant": false,
+          "legendFormat": "[INCA] BX Nutsch B",
+          "refId": "A1"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_miel_b",
+          "instant": false,
+          "legendFormat": "[INCA] BX Miel B",
+          "refId": "A2"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_miel_a",
+          "instant": false,
+          "legendFormat": "[INCA] BX Miel A",
+          "refId": "A3"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_lavado_a",
+          "instant": false,
+          "legendFormat": "[INCA] BX Lavado A",
+          "refId": "A4"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_nutsch_a",
+          "instant": false,
+          "legendFormat": "[INCA] BX Nutsch A",
+          "refId": "A5"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_sirope",
+          "instant": false,
+          "legendFormat": "[INCA] BX Sirope",
+          "refId": "A6"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_del_licor",
+          "instant": false,
+          "legendFormat": "[INCA] BX Licor",
+          "refId": "A7"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_meladura",
+          "instant": false,
+          "legendFormat": "[INCA] BX Meladura",
+          "refId": "A8"
+        },
+        {
+          "expr": "inca_laboratory_data_pol_azuc",
+          "instant": false,
+          "legendFormat": "[INCA] POL Azúcar",
+          "refId": "A9"
+        }
+      ],
+      "title": "Incauca - Laboratory Data - Promedios (35 métricas)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "BX Cristal Des": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Lavado A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Licor": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Magma B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Magma C": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa C": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa Refino": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Meladura": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Miel A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Miel B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Miel Final": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Nutsch A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Nutsch B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Nutsch C": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Sirope": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "POL Azúcar": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA CR Des": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Lavado A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Licor": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Magma B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Magma C": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa C": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa Refino": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Meladura": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Miel A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Miel B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Miel Final": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Nutsch A": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Nutsch B": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Nutsch C": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Sirope": {
+                "aggregations": [
+                  "mean"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "fields": "",
+            "includeTimeField": false,
+            "reducers": [
+              "mean"
+            ]
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 204
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 16,
+        "x": 8,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "expr": "inca_historic_reports_id",
+          "instant": false,
+          "legendFormat": "ID",
+          "refId": "A"
+        },
+        {
+          "expr": "inca_historic_reports_calibration_id",
+          "instant": false,
+          "legendFormat": "ID Calibración",
+          "refId": "B"
+        },
+        {
+          "expr": "inca_historic_reports_calibration",
+          "instant": false,
+          "legendFormat": "Calibración",
+          "refId": "C"
+        },
+        {
+          "expr": "inca_historic_reports_correlation",
+          "instant": false,
+          "legendFormat": "Correlación",
+          "refId": "D"
+        },
+        {
+          "expr": "inca_historic_reports_width_min",
+          "instant": false,
+          "legendFormat": "Ancho Mín",
+          "refId": "E"
+        },
+        {
+          "expr": "inca_historic_reports_width_max",
+          "instant": false,
+          "legendFormat": "Ancho Máx",
+          "refId": "F"
+        },
+        {
+          "expr": "inca_historic_reports_width_sd",
+          "instant": false,
+          "legendFormat": "Ancho SD",
+          "refId": "G"
+        },
+        {
+          "expr": "inca_historic_reports_width_cv",
+          "instant": false,
+          "legendFormat": "Ancho CV",
+          "refId": "H"
+        },
+        {
+          "expr": "inca_historic_reports_width_mean",
+          "instant": false,
+          "legendFormat": "Ancho Promedio",
+          "refId": "I"
+        },
+        {
+          "expr": "inca_historic_reports_width_sum",
+          "instant": false,
+          "legendFormat": "Ancho Suma",
+          "refId": "J"
+        },
+        {
+          "expr": "inca_historic_reports_width_range",
+          "instant": false,
+          "legendFormat": "Ancho Rango",
+          "refId": "K"
+        },
+        {
+          "expr": "inca_historic_reports_width_samples",
+          "instant": false,
+          "legendFormat": "Ancho Muestras",
+          "refId": "L"
+        },
+        {
+          "expr": "inca_historic_reports_height_min",
+          "instant": false,
+          "legendFormat": "Alto Mín",
+          "refId": "M"
+        },
+        {
+          "expr": "inca_historic_reports_height_max",
+          "instant": false,
+          "legendFormat": "Alto Máx",
+          "refId": "N"
+        },
+        {
+          "expr": "inca_historic_reports_height_sd",
+          "instant": false,
+          "legendFormat": "Alto SD",
+          "refId": "O"
+        },
+        {
+          "expr": "inca_historic_reports_height_cv",
+          "instant": false,
+          "legendFormat": "Alto CV",
+          "refId": "P"
+        },
+        {
+          "expr": "inca_historic_reports_height_mean",
+          "instant": false,
+          "legendFormat": "Alto Promedio",
+          "refId": "Q"
+        },
+        {
+          "expr": "inca_historic_reports_height_sum",
+          "instant": false,
+          "legendFormat": "Alto Suma",
+          "refId": "R"
+        },
+        {
+          "expr": "inca_historic_reports_height_range",
+          "instant": false,
+          "legendFormat": "Alto Rango",
+          "refId": "S"
+        },
+        {
+          "expr": "inca_historic_reports_height_samples",
+          "instant": false,
+          "legendFormat": "Alto Muestras",
+          "refId": "T"
+        }
+      ],
+      "title": "Incauca - Historic Reports",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Alto CV": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto Muestras": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto Máx": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto Mín": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto Promedio": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto Rango": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto SD": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Alto Suma": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho CV": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho Muestras": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho Máx": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho Mín": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho Promedio": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho Rango": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho SD": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Ancho Suma": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Calibración": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Correlación": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "ID": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "groupby"
+              },
+              "ID Calibración": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 69
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 16,
+        "x": 8,
+        "y": 7
+      },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "expr": "inca_laboratory_data_id",
+          "instant": false,
+          "legendFormat": "ID",
+          "refId": "A"
+        },
+        {
+          "expr": "inca_laboratory_data_id_calibracion",
+          "instant": false,
+          "legendFormat": "ID Calibración",
+          "refId": "B"
+        },
+        {
+          "expr": "inca_laboratory_data_calibracion",
+          "instant": false,
+          "legendFormat": "Calibración",
+          "refId": "C"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_licor",
+          "instant": false,
+          "legendFormat": "PZA Licor",
+          "refId": "D"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_sirope",
+          "instant": false,
+          "legendFormat": "PZA Sirope",
+          "refId": "E"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_refino",
+          "instant": false,
+          "legendFormat": "PZA Masa Refino",
+          "refId": "F"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_magma_b",
+          "instant": false,
+          "legendFormat": "PZA Magma B",
+          "refId": "G"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_meladura",
+          "instant": false,
+          "legendFormat": "PZA Meladura",
+          "refId": "H"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_a",
+          "instant": false,
+          "legendFormat": "PZA Masa A",
+          "refId": "I"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_lavado_a",
+          "instant": false,
+          "legendFormat": "PZA Lavado A",
+          "refId": "J"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_nutsch_a",
+          "instant": false,
+          "legendFormat": "PZA Nutsch A",
+          "refId": "K"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_magma_c",
+          "instant": false,
+          "legendFormat": "PZA Magma C",
+          "refId": "L"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_miel_a",
+          "instant": false,
+          "legendFormat": "PZA Miel A",
+          "refId": "M"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_b",
+          "instant": false,
+          "legendFormat": "PZA Masa B",
+          "refId": "N"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_nutsch_b",
+          "instant": false,
+          "legendFormat": "PZA Nutsch B",
+          "refId": "O"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_cristal_des",
+          "instant": false,
+          "legendFormat": "PZA Cristal Des",
+          "refId": "P"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_miel_b",
+          "instant": false,
+          "legendFormat": "PZA Miel B",
+          "refId": "Q"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_masa_c",
+          "instant": false,
+          "legendFormat": "PZA Masa C",
+          "refId": "R"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_nutsch_c",
+          "instant": false,
+          "legendFormat": "PZA Nutsch C",
+          "refId": "S"
+        },
+        {
+          "expr": "inca_laboratory_data_pza_miel_final",
+          "instant": false,
+          "legendFormat": "PZA Miel Final",
+          "refId": "T"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_c",
+          "instant": false,
+          "legendFormat": "BX Masa C",
+          "refId": "U"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_cristal_des",
+          "instant": false,
+          "legendFormat": "BX Cristal Des",
+          "refId": "V"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_nutsch_c",
+          "instant": false,
+          "legendFormat": "BX Nutsch C",
+          "refId": "W"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_b",
+          "instant": false,
+          "legendFormat": "BX Masa B",
+          "refId": "X"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_a",
+          "instant": false,
+          "legendFormat": "BX Masa A",
+          "refId": "Y"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_magma_b",
+          "instant": false,
+          "legendFormat": "BX Magma B",
+          "refId": "Z"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_masa_refino",
+          "instant": false,
+          "legendFormat": "BX Masa Refino",
+          "refId": "A1"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_magma_c",
+          "instant": false,
+          "legendFormat": "BX Magma C",
+          "refId": "A2"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_miel_final",
+          "instant": false,
+          "legendFormat": "BX Miel Final",
+          "refId": "A3"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_nutsch_b",
+          "instant": false,
+          "legendFormat": "BX Nutsch B",
+          "refId": "A4"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_miel_b",
+          "instant": false,
+          "legendFormat": "BX Miel B",
+          "refId": "A5"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_miel_a",
+          "instant": false,
+          "legendFormat": "BX Miel A",
+          "refId": "A6"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_lavado_a",
+          "instant": false,
+          "legendFormat": "BX Lavado A",
+          "refId": "A7"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_nutsch_a",
+          "instant": false,
+          "legendFormat": "BX Nutsch A",
+          "refId": "A8"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_sirope",
+          "instant": false,
+          "legendFormat": "BX Sirope",
+          "refId": "A9"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_licor",
+          "instant": false,
+          "legendFormat": "BX Licor",
+          "refId": "A10"
+        },
+        {
+          "expr": "inca_laboratory_data_bx_meladura",
+          "instant": false,
+          "legendFormat": "BX Meladura",
+          "refId": "A11"
+        },
+        {
+          "expr": "inca_laboratory_data_pol_azuc",
+          "instant": false,
+          "legendFormat": "POL Azúcar",
+          "refId": "A12"
+        }
+      ],
+      "title": "Incauca - Laboratory Data - Historic Reports",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "BX Cristal Des": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Lavado A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Licor": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Magma B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Magma C": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa C": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Masa Refino": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Meladura": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Miel A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Miel B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Miel Final": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Nutsch A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Nutsch B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Nutsch C": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "BX Sirope": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Calibración": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "Fecha/Hora": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "ID": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "groupby"
+              },
+              "ID Calibración": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "POL Azúcar": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA CR Des": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Lavado A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Licor": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Magma B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Magma C": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa C": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Masa Refino": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Meladura": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Miel A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Miel B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Miel Final": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Nutsch A": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Nutsch B": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Nutsch C": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              },
+              "PZA Sirope": {
+                "aggregations": [
+                  "last"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 8,
+        "x": 0,
+        "y": 14
+      },
+      "id": 2,
+      "options": {
+        "displayMode": "gradient",
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "maxVizHeight": 300,
+        "minVizHeight": 15,
+        "minVizWidth": 0,
+        "namePlacement": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "text": {
+          "titleSize": 11,
+          "valueSize": 14
+        },
+        "valueMode": "color"
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_licor{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Licor",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Sirope",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_refino{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Masa Refino",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_magma_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Magma B",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_meladura{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Meladura",
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Masa A",
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_lavado_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Lavado A",
+          "refId": "G"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_nutsch_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Nutsch A",
+          "refId": "H"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_magma_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Magma C",
+          "refId": "I"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Miel A",
+          "refId": "J"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Masa B",
+          "refId": "K"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_nutsch_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Nutsch B",
+          "refId": "L"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_cr_des{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA CR Des",
+          "refId": "M"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Miel B",
+          "refId": "N"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Masa C",
+          "refId": "O"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_nutsch_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Nutsch C",
+          "refId": "P"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] PZA Miel Final",
+          "refId": "Q"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_masa_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Masa C",
+          "refId": "R"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_cristal_des{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Cristal Des",
+          "refId": "S"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_nutsch_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Nutsch C",
+          "refId": "T"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_masa_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Masa B",
+          "refId": "U"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_masa_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Masa A",
+          "refId": "V"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_magma_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Magma B",
+          "refId": "W"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_masa_refino{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Masa Refino",
+          "refId": "X"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_magma_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Magma C",
+          "refId": "Y"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_miel_final{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Miel Final",
+          "refId": "Z"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_nutsch_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Nutsch B",
+          "refId": "A1"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_miel_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Miel B",
+          "refId": "A2"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_miel_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Miel A",
+          "refId": "A3"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_lavado_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Lavado A",
+          "refId": "A4"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_nutsch_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Nutsch A",
+          "refId": "A5"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_sirope{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Sirope",
+          "refId": "A6"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_del_licor{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Licor",
+          "refId": "A7"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_bx_meladura{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] BX Meladura",
+          "refId": "A8"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_laboratory_data_pol_azuc{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] POL Azúcar",
+          "refId": "A9"
+        }
+      ],
+      "title": "Incauca - Laboratory Data - 36 Métricas (0-100%)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 10
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 70
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 16,
+        "x": 8,
+        "y": 14
+      },
+      "id": 1,
+      "options": {
+        "displayMode": "gradient",
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "maxVizHeight": 300,
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "namePlacement": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "text": {
+          "titleSize": 12,
+          "valueSize": 16
+        },
+        "valueMode": "color"
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_analysis_results_pct_fine{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Finos",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_analysis_results_pct_small{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Pequeños",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_analysis_results_pct_optimal{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Óptimos",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_analysis_results_pct_large{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Grandes",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg_over_time(inca_analysis_results_pct_very_large{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Muy Grandes",
+          "refId": "E"
+        }
+      ],
+      "title": "Incauca - Distribución de Tamaños de Cristales",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "decimals": 1,
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "rgba(128, 128, 128, 0.1)",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1. Sirope"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(215, 231, 250, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2. Meladura"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(175, 208, 243, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3. Masa A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(135, 184, 238, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4. Miel A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(92, 160, 231, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5. Masa B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(42, 137, 225, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6. Miel B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(31, 120, 193, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7. Masa C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(25, 100, 170, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8. Miel Final"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(20, 80, 150, 1)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 8,
+      "options": {
+        "colorMode": "none",
+        "displayMode": "basic",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false,
+        "sizing": "auto",
+        "textMode": "auto"
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 1. Sirope",
+          "refId": "A"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_meladura{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 2. Meladura",
+          "refId": "B"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 3. Masa A",
+          "refId": "C"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 4. Miel A",
+          "refId": "D"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 5. Masa B",
+          "refId": "E"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 6. Miel B",
+          "refId": "F"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 7. Masa C",
+          "refId": "G"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] 8. Miel Final",
+          "refId": "H"
+        }
+      ],
+      "title": "Incauca - Fall of Purity - Caída de Pureza (8 Etapas)",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "rgba(50, 172, 45, 0.8)",
+                "value": null
+              },
+              {
+                "color": "rgba(237, 129, 40, 0.8)",
+                "value": 50
+              },
+              {
+                "color": "rgba(245, 54, 54, 0.8)",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*Caída.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(31, 120, 193, 0.8)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*Rendimientos.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(50, 172, 45, 0.8)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*Cristales.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(237, 129, 40, 0.8)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*Agotamientos.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "rgba(128, 0, 128, 0.8)",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 33
+      },
+      "id": 7,
+      "options": {
+        "colorMode": "background",
+        "displayMode": "list",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "titleSize": 14,
+          "valueSize": 22
+        },
+        "textMode": "value_and_name",
+        "wideLayout": true
+      },
+      "pluginVersion": "10.2.0",
+      "targets": [
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_refino{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Refino - Caída",
+          "refId": "A"
+        },
+        {
+          "expr": "(avg_over_time(inca_laboratory_data_pza_masa_refino{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range]))",
+          "instant": true,
+          "legendFormat": "[INCA] Refino - Rendimientos (%)",
+          "refId": "B"
+        },
+        {
+          "expr": "((avg_over_time(inca_laboratory_data_pza_masa_refino{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_refino{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Refino - % Cristales",
+          "refId": "C"
+        },
+        {
+          "expr": "100 * (avg_over_time(inca_laboratory_data_pza_masa_refino{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range])) / (avg_over_time(inca_laboratory_data_pza_masa_refino{ingenio=\"inca\"}[$__range]) * (100 - avg_over_time(inca_laboratory_data_pza_sirope{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_refino{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Refino - Agotamientos",
+          "refId": "D"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa A - Caída",
+          "refId": "E"
+        },
+        {
+          "expr": "(avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range]))",
+          "instant": true,
+          "legendFormat": "[INCA] Masa A - Rendimientos (%)",
+          "refId": "F"
+        },
+        {
+          "expr": "((avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa A - % Cristales",
+          "refId": "G"
+        },
+        {
+          "expr": "100 * (avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range])) / (avg_over_time(inca_laboratory_data_pza_masa_a{ingenio=\"inca\"}[$__range]) * (100 - avg_over_time(inca_laboratory_data_pza_miel_a{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_a{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa A - Agotamientos",
+          "refId": "H"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa B - Caída",
+          "refId": "I"
+        },
+        {
+          "expr": "(avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range]))",
+          "instant": true,
+          "legendFormat": "[INCA] Masa B - Rendimientos (%)",
+          "refId": "J"
+        },
+        {
+          "expr": "((avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa B - % Cristales",
+          "refId": "K"
+        },
+        {
+          "expr": "100 * (avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range])) / (avg_over_time(inca_laboratory_data_pza_masa_b{ingenio=\"inca\"}[$__range]) * (100 - avg_over_time(inca_laboratory_data_pza_miel_b{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_b{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa B - Agotamientos",
+          "refId": "L"
+        },
+        {
+          "expr": "avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa C - Caída",
+          "refId": "M"
+        },
+        {
+          "expr": "(avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range]))",
+          "instant": true,
+          "legendFormat": "[INCA] Masa C - Rendimientos (%)",
+          "refId": "N"
+        },
+        {
+          "expr": "((avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range])) / (100 - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa C - % Cristales",
+          "refId": "O"
+        },
+        {
+          "expr": "100 * (avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range]) - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range])) / (avg_over_time(inca_laboratory_data_pza_masa_c{ingenio=\"inca\"}[$__range]) * (100 - avg_over_time(inca_laboratory_data_pza_miel_final{ingenio=\"inca\"}[$__range]))) * avg_over_time(inca_laboratory_data_bx_masa_c{ingenio=\"inca\"}[$__range])",
+          "instant": true,
+          "legendFormat": "[INCA] Masa C - Agotamientos",
+          "refId": "P"
+        }
+      ],
+      "title": "Incauca - Datos calculados de laboratorio",
+      "type": "stat"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "tags": [
+    "crystals",
+    "analysis",
+    "laboratory",
+    "inca",
+    "Incauca"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Incauca - Monitoreo de Cristales",
+  "uid": "opcua_overview_inca",
+  "version": 21,
+  "weekStart": ""
+}
