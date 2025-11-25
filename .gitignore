@@ -62,7 +62,7 @@ data/
 *.dump
 *.pgdata
 
-# === OPC-UA ===
+# === OPC-UA / GO EXPORTER ===
 # Certificados y claves privadas
 *.pem
 *.der
@@ -71,10 +71,18 @@ data/
 certificates/
 pki/
 
+# Binarios compilados de Go
+exporter-go/exporter
+*.exe
+*.test
+*.prof
+
 # === PROMETHEUS / GRAFANA ===
 monitoring/prometheus/data/
 monitoring/grafana/data/
 *.db
+prometheus-*/
+prometheus-*.tar.gz
 
 # === TEMPORAL / CACHE ===
 *.tmp
@@ -96,8 +104,11 @@ logs/
 # === SISTEMA OPERATIVO ===
 Thumbs.db
 .DS_Store
+**/.DS_Store
 .Spotlight-V100
 .Trashes
+*.swp
+*.swo
 
 # === MANTENER ARCHIVOS EJEMPLO ===
 !.env.example
