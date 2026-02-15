@@ -140,10 +140,86 @@ NODE_MAP = {
         "pct_powder": "ns=2;s=analysis_results.pct_powder",
         "historic_report_id": "ns=2;s=analysis_results.historic_report_id"
     }
-    # Nota: analysis_data eliminada - no se usa en producción
-    # Solo se mantienen las 6 tablas principales: numero, analysis_categories,
-    # historic_analysis_data, historic_reports, laboratory_data, analysis_results
 }
+
+# ========================================
+# TABLAS DE PARAMETRIZACIÓN (Nodos Dinámicos)
+# ========================================
+# Estas tablas tienen estructura: id, parameter, categoria, range_from, range_to
+# Los nodos se generan dinámicamente como: tabla_parameter_categoria_from/to
+PARAMETRIZATION_TABLES = [
+    "crystals_data_parametrization",
+    "crystals_data_parametrization_ma",
+    "crystals_data_parametrization_cv",
+    "crystals_data_parametrization_nw_params",
+    "laboratory_parametrization",
+    "laboratory_calculated_refino_parametrization",
+    "laboratory_calculated_masa_a_parametrization",
+    "laboratory_calculated_masa_b_parametrization",
+    "laboratory_calculated_masa_c_parametrization"
+]
+
+def get_parametrization_nodes_for_table(table_name, factory_id):
+    """
+    Consulta la base de datos para obtener todas las combinaciones de parameter + categoria
+    y genera los nodos dinámicamente como: tabla_parameter_categoria_from/to
+    
+    Nota: laboratory_parametrization usa 'material' en lugar de 'parameter'
+    
+    Ejemplo:
+        Si table=laboratory_parametrization tiene:
+        - material='seccion_uno', categoria='Good' → laboratory_parametrization_seccion_uno_good_from/to
+        - material='seccion_uno', categoria='Regular' → laboratory_parametrization_seccion_uno_regular_from/to
+    """
+    try:
+        # Construir nombre de tabla particionada
+        partitioned_table = f"{table_name}_p{factory_id}"
+        
+        temp_conn = psycopg2.connect(DATABASE_URL)
+        cursor = temp_conn.cursor(cursor_factory=RealDictCursor)
+        
+        # laboratory_parametrization usa 'material' en lugar de 'parameter'
+        if table_name == "laboratory_parametrization":
+            param_column = "material"
+        else:
+            param_column = "parameter"
+        
+        # Consultar todas las combinaciones únicas de parameter/material + categoria
+        query = f"""
+            SELECT DISTINCT {param_column} as param_value, categoria 
+            FROM {partitioned_table}
+            WHERE {param_column} IS NOT NULL AND categoria IS NOT NULL
+            ORDER BY {param_column}, categoria
+        """
+        cursor.execute(query)
+        combinations = cursor.fetchall()
+        cursor.close()
+        temp_conn.close()
+        
+        # Generar mapeo de nodos dinámicos
+        dynamic_nodes = {}
+        
+        for row in combinations:
+            param_value = row['param_value'].strip() if row['param_value'] else ''
+            categoria = row['categoria'].strip().lower() if row['categoria'] else ''
+            
+            if not param_value or not categoria:
+                continue
+            
+            # Generar nombres de nodos: tabla_parameter_categoria_from/to
+            base_node_name = f"{table_name}_{param_value}_{categoria}"
+            node_from = f"{base_node_name}_from"
+            node_to = f"{base_node_name}_to"
+            
+            # Agregar al mapeo con node IDs reales
+            dynamic_nodes[node_from] = f"ns=2;s={table_name}.{param_value}.{categoria}.from"
+            dynamic_nodes[node_to] = f"ns=2;s={table_name}.{param_value}.{categoria}.to"
+        
+        return dynamic_nodes
+        
+    except Exception as e:
+        print(f"⚠️  Error obteniendo nodos de parametrización para {table_name}_p{factory_id}: {e}")
+        return {}
 
 # ========================================
 # VARIABLES GLOBALES MULTI-FÁBRICA
@@ -161,39 +237,59 @@ def get_all_factories():
     temp_conn.close()
     return [dict(factory) for factory in factories]
 
-def create_node_map_for_factory(factory_code):
-    """Crea un NODE_MAP con prefijo de código de fábrica
-    Ejemplo: ns=2;s=ALTA.laboratory_data.bx_masa_c
+def create_node_map_for_factory(factory_code, factory_id):
+    """
+    Crea un NODE_MAP con prefijo de código de fábrica para tablas regulares
+    y genera nodos dinámicos para tablas de parametrización
+    
+    Ejemplo tablas regulares: ns=2;s=alta.laboratory_data.bx_masa_c
+    Ejemplo parametrización: ns=2;s=alta.laboratory_parametrization.seccion_uno.good.from
     """
     factory_node_map = {}
     
+    # 1. Tablas regulares (6 tablas principales)
     for table_name, columns in NODE_MAP.items():
         factory_node_map[table_name] = {}
         for column_name, node_id in columns.items():
-            # Cambiar: ns=2;s=table.column → ns=2;s=CODE.table.column
+            # Cambiar: ns=2;s=table.column → ns=2;s=factory_code.table.column
             new_node_id = node_id.replace("ns=2;s=", f"ns=2;s={factory_code}.")
             factory_node_map[table_name][column_name] = new_node_id
+    
+    # 2. Tablas de parametrización (9 tablas dinámicas)
+    for param_table in PARAMETRIZATION_TABLES:
+        dynamic_nodes = get_parametrization_nodes_for_table(param_table, factory_id)
+        if dynamic_nodes:
+            factory_node_map[param_table] = {}
+            for node_name, node_id in dynamic_nodes.items():
+                # Agregar prefijo de fábrica: ns=2;s=table.param.cat.from → ns=2;s=factory_code.table.param.cat.from
+                new_node_id = node_id.replace("ns=2;s=", f"ns=2;s={factory_code}.")
+                factory_node_map[param_table][node_name] = new_node_id
     
     return factory_node_map
 
 def build_factory_node_maps():
-    """Construye NODE_MAPs para todas las fábricas"""
+    """Construye NODE_MAPs para todas las fábricas (tablas regulares + parametrización dinámica)"""
     global ALL_FACTORIES, FACTORY_NODE_MAPS
     
     ALL_FACTORIES = get_all_factories()
     
     print(f"\n🏭 Construyendo NODE_MAPs para {len(ALL_FACTORIES)} fábrica(s)...")
+    print(f"📊 Tablas configuradas: {len(NODE_MAP)} regulares + {len(PARAMETRIZATION_TABLES)} parametrización")
     
     for factory in ALL_FACTORIES:
         factory_code = factory['code']
-        FACTORY_NODE_MAPS[factory_code] = create_node_map_for_factory(factory_code)
+        factory_id = factory['id']
+        
+        # Crear mapeo con tablas regulares y dinámicas
+        FACTORY_NODE_MAPS[factory_code] = create_node_map_for_factory(factory_code, factory_id)
         
         # Contar nodos
         node_count = sum(len(columns) for columns in FACTORY_NODE_MAPS[factory_code].values())
-        print(f"   ✅ {factory_code} (ID={factory['id']}, {factory['name']}): {node_count} nodos")
+        tables_count = len(FACTORY_NODE_MAPS[factory_code])
+        print(f"   ✅ {factory_code} (ID={factory_id}, {factory['name']}): {node_count} nodos en {tables_count} tablas")
     
-    total_nodes = len(ALL_FACTORIES) * 92
-    print(f"\n📊 Total de nodos OPC UA a monitorear: {total_nodes} ({len(ALL_FACTORIES)} fábricas × 92 campos)")
+    total_tables = len(NODE_MAP) + len(PARAMETRIZATION_TABLES)
+    print(f"\n📊 Sistema listo con {total_tables} tablas totales ({len(NODE_MAP)} regulares + {len(PARAMETRIZATION_TABLES)} parametrización)")
 
 def get_partition_table_name(base_table_name, factory_id):
     """Genera el nombre de la tabla particionada basado en factory_id"""
@@ -271,7 +367,7 @@ def process_table_event(client, payload):
             parts = tabla.rsplit("_p", 1)
             base_table_name = parts[0]
             factory_id = int(parts[1])
-            print(f"📦 Tabla particionada: {tabla} (base: {base_table_name}, factory_id: {factory_id})")
+            # Silenciar log de tabla particionada para reducir rate limit
         
         # Buscar el código de fábrica
         factory_code = None
@@ -281,6 +377,7 @@ def process_table_event(client, payload):
                 break
         
         if not factory_code:
+            # Solo log de errores
             print(f"⚠️  Factory ID {factory_id} no encontrado")
             return 0
         
@@ -292,22 +389,56 @@ def process_table_event(client, payload):
         
         updates_successful = 0
         
-        print(f"📋 Procesando '{tabla}' (Factory: {factory_code}) - {len(valores)} campos")
+        # Solo log para tablas de parametrización (menos verbose)
+        is_parametrization = base_table_name in PARAMETRIZATION_TABLES
         
-        for campo, valor in valores.items():
-            # SALTAR campos NULL/None
-            if valor is None:
-                continue
-                
-            if campo in table_nodes:
-                node_id = table_nodes[campo]
-                if update_opcua_node(client, node_id, valor):
-                    updates_successful += 1
-                    print(f"  ✅ {factory_code}.{base_table_name}.{campo} = {valor}")
-                else:
-                    print(f"  ❌ Error actualizando {factory_code}.{base_table_name}.{campo}")
+        # Verificar si es tabla de parametrización
+        if is_parametrization:
+            # MANEJO ESPECIAL para tablas de parametrización
+            # laboratory_parametrization usa 'material' en lugar de 'parameter'
+            if base_table_name == "laboratory_parametrization":
+                parameter = valores.get('material', '').strip() if valores.get('material') else ''
             else:
-                print(f"  ⏭️  Campo '{campo}' no mapeado")
+                parameter = valores.get('parameter', '').strip() if valores.get('parameter') else ''
+            
+            categoria = valores.get('categoria', '').strip().lower() if valores.get('categoria') else ''
+            range_from = valores.get('range_from')
+            range_to = valores.get('range_to')
+            
+            if parameter and categoria and range_from is not None and range_to is not None:
+                # Generar nombres de nodos dinámicos
+                node_from_name = f"{base_table_name}_{parameter}_{categoria}_from"
+                node_to_name = f"{base_table_name}_{parameter}_{categoria}_to"
+                
+                # Buscar nodos en el mapeo
+                if node_from_name in table_nodes and node_to_name in table_nodes:
+                    # Actualizar nodo FROM
+                    if update_opcua_node(client, table_nodes[node_from_name], range_from):
+                        updates_successful += 1
+                    
+                    # Actualizar nodo TO
+                    if update_opcua_node(client, table_nodes[node_to_name], range_to):
+                        updates_successful += 1
+                    
+                    # Solo 1 log por evento de parametrización
+                    print(f"✅ {factory_code}.{base_table_name}.{parameter}.{categoria}: [{range_from}, {range_to}]")
+                # else: nodos no encontrados - silenciado para dynamic discovery
+        else:
+            # MANEJO NORMAL para tablas regulares (6 tablas principales)
+            for campo, valor in valores.items():
+                # SALTAR campos NULL/None
+                if valor is None:
+                    continue
+                    
+                if campo in table_nodes:
+                    node_id = table_nodes[campo]
+                    if update_opcua_node(client, node_id, valor):
+                        updates_successful += 1
+                    # Silenciar logs individuales de campos para evitar rate limit
+        
+        # Solo log de resumen si hubo actualizaciones
+        if updates_successful > 0 and not is_parametrization:
+            print(f"✅ {factory_code}.{base_table_name}: {updates_successful} campos actualizados")
         
         return updates_successful
     except Exception as e:
@@ -464,9 +595,13 @@ try:
                 payload = json.loads(notify.payload)
                 events_processed += 1
                 
-                print(f"\n📨 [{datetime.now()}] Evento #{events_processed} recibido:")
-                print(f"   Canal: {notify.channel}")
-                print(f"   Payload: {json.dumps(payload, indent=2, ensure_ascii=False)}")
+                # Logging reducido: solo mostrar tabla y operación (no payload completo)
+                tabla = payload.get("tabla", "unknown")
+                operacion = payload.get("operacion", "unknown")
+                # Solo log cada 10 eventos o si es parametrización
+                is_param = any(param_table in tabla for param_table in PARAMETRIZATION_TABLES)
+                if events_processed % 10 == 0 or is_param:
+                    print(f"📨 Evento #{events_processed}: {tabla} ({operacion})")
                 
                 # Procesar el evento
                 updates = process_table_event(opcua_client, payload)

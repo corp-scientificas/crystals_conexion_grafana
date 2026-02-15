@@ -4,6 +4,7 @@ go 1.23
 
 require (
 	github.com/gopcua/opcua v0.8.0
+	github.com/lib/pq v1.11.2
 	github.com/prometheus/client_golang v1.19.0
 	gopkg.in/yaml.v3 v3.0.1
 )

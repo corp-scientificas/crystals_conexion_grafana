@@ -1,0 +1,730 @@
+# ============================================
+# CONFIGURACIÓN EXPORTER-GO - NUEVAS TABLAS
+# ============================================
+# Este archivo contiene las definiciones de los Gauges para las 9 nuevas tablas
+# Debe ser AGREGADO al archivo config.yaml existente en la sección "tags:"
+#
+# IMPORTANTE: 
+# 1. Los node_id siguen el patrón: ns=2;s=tabla.campo (SIN prefijo de fábrica)
+# 2. El label "ingenio" puede ser "demo" o el código de la fábrica según el contexto
+# 3. Las métricas se expondrán como: crystals_value{ingenio="...", proceso="...", alias="...", unidad="..."}
+# ============================================
+
+# ===== CRYSTALS_DATA_PARAMETRIZATION (15 tags) =====
+- node_id: ns=2;s=crystals_data_parametrization.id
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization.factory_id
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_factory_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization.time
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_time
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization.created_at
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_created_at
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization.target_size
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_target_size
+  unidad: mm
+
+- node_id: ns=2;s=crystals_data_parametrization.min_size
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_min_size
+  unidad: mm
+
+- node_id: ns=2;s=crystals_data_parametrization.max_size
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_max_size
+  unidad: mm
+
+- node_id: ns=2;s=crystals_data_parametrization.target_cv
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_target_cv
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization.temperature
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_temperature
+  unidad: celsius
+
+- node_id: ns=2;s=crystals_data_parametrization.supersaturation
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_supersaturation
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization.growth_rate
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_growth_rate
+  unidad: mm_per_hour
+
+- node_id: ns=2;s=crystals_data_parametrization.nucleation_rate
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_nucleation_rate
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization.agitation_speed
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_agitation_speed
+  unidad: rpm
+
+- node_id: ns=2;s=crystals_data_parametrization.residence_time
+  ingenio: demo
+  proceso: crystals_parametrization
+  alias: crystals_data_parametrization_residence_time
+  unidad: hours
+
+# ===== CRYSTALS_DATA_PARAMETRIZATION_MA (12 tags) =====
+- node_id: ns=2;s=crystals_data_parametrization_ma.id
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.factory_id
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_factory_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.time
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_time
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.created_at
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_created_at
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_window
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_window
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_mean_size
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_mean_size
+  unidad: mm
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_cv
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_cv
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_pct_optimal
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_pct_optimal
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_temperature
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_temperature
+  unidad: celsius
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_supersaturation
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_supersaturation
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_growth_rate
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_growth_rate
+  unidad: mm_per_hour
+
+- node_id: ns=2;s=crystals_data_parametrization_ma.ma_agitation
+  ingenio: demo
+  proceso: crystals_parametrization_ma
+  alias: crystals_data_parametrization_ma_agitation
+  unidad: rpm
+
+# ===== CRYSTALS_DATA_PARAMETRIZATION_CV (12 tags) =====
+- node_id: ns=2;s=crystals_data_parametrization_cv.id
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.factory_id
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_factory_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.time
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_time
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.created_at
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_created_at
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_target
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_target
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_current
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_current
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_min
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_min
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_max
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_max
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_deviation
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_deviation
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_trend
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_trend
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.cv_stability_index
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_stability_index
+  unidad: index
+
+- node_id: ns=2;s=crystals_data_parametrization_cv.quality_score
+  ingenio: demo
+  proceso: crystals_parametrization_cv
+  alias: crystals_data_parametrization_cv_quality_score
+  unidad: score
+
+# ===== CRYSTALS_DATA_PARAMETRIZATION_NW_PARAMS (14 tags) =====
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.id
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.factory_id
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_factory_id
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.time
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_time
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.created_at
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_created_at
+  unidad: text
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_input_layer
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_input_layer
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_hidden_layers
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_hidden_layers
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_output_layer
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_output_layer
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_learning_rate
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_learning_rate
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_epochs
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_epochs
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_batch_size
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_batch_size
+  unidad: count
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_accuracy
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_accuracy
+  unidad: percentage
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_loss
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_loss
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_prediction
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_prediction
+  unidad: value
+
+- node_id: ns=2;s=crystals_data_parametrization_nw_params.nw_confidence
+  ingenio: demo
+  proceso: crystals_parametrization_nw
+  alias: crystals_data_parametrization_nw_params_confidence
+  unidad: percentage
+
+# ===== LABORATORY_PARAMETRIZATION (14 tags) =====
+- node_id: ns=2;s=laboratory_parametrization.id
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_parametrization.factory_id
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_factory_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_parametrization.time
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_time
+  unidad: text
+
+- node_id: ns=2;s=laboratory_parametrization.created_at
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_created_at
+  unidad: text
+
+- node_id: ns=2;s=laboratory_parametrization.sample_id
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_sample_id
+  unidad: text
+
+- node_id: ns=2;s=laboratory_parametrization.batch_number
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_batch_number
+  unidad: text
+
+- node_id: ns=2;s=laboratory_parametrization.operator
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_operator
+  unidad: text
+
+- node_id: ns=2;s=laboratory_parametrization.temperature
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_temperature
+  unidad: celsius
+
+- node_id: ns=2;s=laboratory_parametrization.ph_level
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_ph_level
+  unidad: ph
+
+- node_id: ns=2;s=laboratory_parametrization.density
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_density
+  unidad: g_per_ml
+
+- node_id: ns=2;s=laboratory_parametrization.viscosity
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_viscosity
+  unidad: cP
+
+- node_id: ns=2;s=laboratory_parametrization.color_index
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_color_index
+  unidad: index
+
+- node_id: ns=2;s=laboratory_parametrization.turbidity
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_turbidity
+  unidad: NTU
+
+- node_id: ns=2;s=laboratory_parametrization.conductivity
+  ingenio: demo
+  proceso: lab_parametrization
+  alias: laboratory_parametrization_conductivity
+  unidad: mS_per_cm
+
+# ===== LABORATORY_CALCULATED_REFINO_PARAMETRIZATION (12 tags) =====
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.id
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.factory_id
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_factory_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.time
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_time
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.created_at
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_created_at
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_efficiency
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_efficiency
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_yield
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_yield
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_purity
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_purity
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_loss
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_loss
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_recovery
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_recovery
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_quality_index
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_quality_index
+  unidad: index
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_cost_per_ton
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_cost_per_ton
+  unidad: currency
+
+- node_id: ns=2;s=laboratory_calculated_refino_parametrization.refino_throughput
+  ingenio: demo
+  proceso: lab_calc_refino
+  alias: laboratory_calculated_refino_parametrization_throughput
+  unidad: tons_per_hour
+
+# ===== LABORATORY_CALCULATED_MASA_A_PARAMETRIZATION (12 tags) =====
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.id
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.factory_id
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_factory_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.time
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_time
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.created_at
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_created_at
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_purity
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_purity
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_brix
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_brix
+  unidad: degrees_brix
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_pol
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_pol
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_yield
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_yield
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_crystal_content
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_crystal_content
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_mother_liquor
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_mother_liquor
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_exhaustion
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_exhaustion
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_a_parametrization.masa_a_efficiency
+  ingenio: demo
+  proceso: lab_calc_masa_a
+  alias: laboratory_calculated_masa_a_parametrization_efficiency
+  unidad: percentage
+
+# ===== LABORATORY_CALCULATED_MASA_B_PARAMETRIZATION (12 tags) =====
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.id
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.factory_id
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_factory_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.time
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_time
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.created_at
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_created_at
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_purity
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_purity
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_brix
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_brix
+  unidad: degrees_brix
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_pol
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_pol
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_yield
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_yield
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_crystal_content
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_crystal_content
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_mother_liquor
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_mother_liquor
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_exhaustion
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_exhaustion
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_b_parametrization.masa_b_efficiency
+  ingenio: demo
+  proceso: lab_calc_masa_b
+  alias: laboratory_calculated_masa_b_parametrization_efficiency
+  unidad: percentage
+
+# ===== LABORATORY_CALCULATED_MASA_C_PARAMETRIZATION (12 tags) =====
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.id
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.factory_id
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_factory_id
+  unidad: count
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.time
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_time
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.created_at
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_created_at
+  unidad: text
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_purity
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_purity
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_brix
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_brix
+  unidad: degrees_brix
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_pol
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_pol
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_yield
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_yield
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_crystal_content
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_crystal_content
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_mother_liquor
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_mother_liquor
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_exhaustion
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_exhaustion
+  unidad: percentage
+
+- node_id: ns=2;s=laboratory_calculated_masa_c_parametrization.masa_c_efficiency
+  ingenio: demo
+  proceso: lab_calc_masa_c
+  alias: laboratory_calculated_masa_c_parametrization_efficiency
+  unidad: percentage
+
+# ============================================
+# RESUMEN DE MÉTRICAS NUEVAS
+# ============================================
+# Total de tags nuevos: 115
+# 
+# Distribución por tabla:
+# - crystals_data_parametrization: 15 tags
+# - crystals_data_parametrization_ma: 12 tags
+# - crystals_data_parametrization_cv: 12 tags
+# - crystals_data_parametrization_nw_params: 14 tags
+# - laboratory_parametrization: 14 tags
+# - laboratory_calculated_refino_parametrization: 12 tags
+# - laboratory_calculated_masa_a_parametrization: 12 tags
+# - laboratory_calculated_masa_b_parametrization: 12 tags
+# - laboratory_calculated_masa_c_parametrization: 12 tags
+#
+# Todas las métricas incluyen labels:
+# - ingenio: identificador de la fábrica
+# - proceso: categoría del proceso
+# - alias: nombre único del tag
+# - unidad: unidad de medida
+#
+# Métricas expuestas en formato Prometheus:
+# crystals_value{ingenio="demo", proceso="crystals_parametrization", alias="crystals_data_parametrization_target_size", unidad="mm"} 0.5
+# ============================================

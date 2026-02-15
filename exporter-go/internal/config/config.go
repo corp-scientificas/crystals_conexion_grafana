@@ -18,13 +18,16 @@ type TagConfig struct {
 }
 
 type Config struct {
-	CacheTTL     int         `yaml:"cache_ttl"`
-	OPCUAEndpoint string     `yaml:"opcua_endpoint"`
-	OPCUATimeout int         `yaml:"opcua_timeout"`
-	WorkerPool   int         `yaml:"worker_pool"`
-	ReadInterval int         `yaml:"read_interval"`
-	Tags         []TagConfig `yaml:"tags"`
-	loadedAt     time.Time
+	CacheTTL          int         `yaml:"cache_ttl"`
+	OPCUAEndpoint     string      `yaml:"opcua_endpoint"`
+	OPCUATimeout      int         `yaml:"opcua_timeout"`
+	WorkerPool        int         `yaml:"worker_pool"`
+	ReadInterval      int         `yaml:"read_interval"`
+	DatabaseURL       string      `yaml:"database_url"`
+	DynamicDiscovery  bool        `yaml:"dynamic_discovery"`
+	DiscoveryInterval int         `yaml:"discovery_interval"` // segundos
+	Tags              []TagConfig `yaml:"tags"`
+	loadedAt          time.Time
 }
 
 func Load(path string) (*Config, error) {

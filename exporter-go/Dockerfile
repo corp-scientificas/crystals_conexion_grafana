@@ -7,12 +7,12 @@ COPY . .
 # Ensure module metadata is up to date (required by dependencies)
 RUN go mod tidy
 # Build exporter binary
-RUN go build -o exporter ./cmd/exporter
+RUN go build -o exporter ./cmd/server
 
 FROM alpine:3.19
 WORKDIR /app
 COPY --from=build /build/exporter /app/exporter
-COPY config.example.yaml /app/config.yaml
+COPY config.railway.yaml /app/config.yaml
 EXPOSE 9100
 ENTRYPOINT ["/app/exporter"]
 CMD ["-config", "config.yaml", "-listen", ":9100"]

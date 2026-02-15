@@ -23,19 +23,66 @@ def get_all_factories():
     conn.close()
     return [dict(factory) for factory in factories]
 
+def get_parametrization_nodes_for_factory(table_name, factory_id):
+    """
+    Consulta la base de datos para obtener combinaciones de parameter + categoria
+    y genera nodos dinámicos: tabla.parameter.categoria.from/to
+    
+    Nota: laboratory_parametrization usa 'material' en lugar de 'parameter'
+    """
+    try:
+        partitioned_table = f"{table_name}_p{factory_id}"
+        
+        conn = psycopg2.connect(DATABASE_URL)
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
+        
+        # laboratory_parametrization usa 'material' en lugar de 'parameter'
+        if table_name == "laboratory_parametrization":
+            param_column = "material"
+        else:
+            param_column = "parameter"
+        
+        query = f"""
+            SELECT DISTINCT {param_column} as param_value, categoria 
+            FROM {partitioned_table}
+            WHERE {param_column} IS NOT NULL AND categoria IS NOT NULL
+            ORDER BY {param_column}, categoria
+        """
+        cursor.execute(query)
+        combinations = cursor.fetchall()
+        cursor.close()
+        conn.close()
+        
+        # Generar nodos dinámicos
+        dynamic_nodes = {}
+        
+        for row in combinations:
+            param_value = row['param_value'].strip() if row['param_value'] else ''
+            categoria = row['categoria'].strip().lower() if row['categoria'] else ''
+            
+            if not param_value or not categoria:
+                continue
+            
+            # Crear nodos: parameter.categoria.from/to
+            node_from = f"{param_value}.{categoria}.from"
+            node_to = f"{param_value}.{categoria}.to"
+            
+            dynamic_nodes[node_from] = {"type": ua.VariantType.Double, "initial": 0.0}
+            dynamic_nodes[node_to] = {"type": ua.VariantType.Double, "initial": 0.0}
+        
+        return dynamic_nodes
+        
+    except Exception as e:
+        print(f"⚠️  Error obteniendo nodos de parametrización para {table_name}_p{factory_id}: {e}")
+        return {}
+
 # ========================================
-# ESTRUCTURA BASE DE NODOS (SIN PREFIJO)
+# ESTRUCTURA BASE DE NODOS (6 TABLAS REGULARES)
 # ========================================
-# Esta estructura se replicará para cada fábrica con el prefijo CODE.
 NODE_STRUCTURE = {
-    # Tabla de prueba simple
     "numero": {
         "valor": {"type": ua.VariantType.Double, "initial": 0.0}
     },
-    
-    # === TABLAS PRINCIPALES ===
-    
-    # Categorías de análisis (batch/lote información)
     "analysis_categories": {
         "id": {"type": ua.VariantType.Int64, "initial": 0},
         "historic_reports_id": {"type": ua.VariantType.Int64, "initial": 0},
@@ -45,8 +92,6 @@ NODE_STRUCTURE = {
         "mass_number": {"type": ua.VariantType.Int64, "initial": 0},
         "time": {"type": ua.VariantType.String, "initial": ""}
     },
-    
-    # Datos históricos de análisis de cristales
     "historic_analysis_data": {
         "id": {"type": ua.VariantType.Int64, "initial": 0},
         "historic_reports_id": {"type": ua.VariantType.Int64, "initial": 0},
@@ -60,8 +105,6 @@ NODE_STRUCTURE = {
         "long_crystals": {"type": ua.VariantType.Int64, "initial": 0},
         "time": {"type": ua.VariantType.String, "initial": ""}
     },
-    
-    # Reportes históricos
     "historic_reports": {
         "id": {"type": ua.VariantType.Int64, "initial": 0},
         "time": {"type": ua.VariantType.String, "initial": ""},
@@ -85,12 +128,9 @@ NODE_STRUCTURE = {
         "height_range": {"type": ua.VariantType.Double, "initial": 0.0},
         "height_samples": {"type": ua.VariantType.Int64, "initial": 0}
     },
-    
-    # Datos de laboratorio (azúcar - pureza y brix)
     "laboratory_data": {
         "id": {"type": ua.VariantType.Int64, "initial": 0},
         "time": {"type": ua.VariantType.String, "initial": ""},
-        # Pureza (PZA)
         "pza_licor": {"type": ua.VariantType.Double, "initial": 0.0},
         "pza_sirope": {"type": ua.VariantType.Double, "initial": 0.0},
         "pza_masa_refino": {"type": ua.VariantType.Double, "initial": 0.0},
@@ -108,7 +148,6 @@ NODE_STRUCTURE = {
         "pza_masa_c": {"type": ua.VariantType.Double, "initial": 0.0},
         "pza_nutsch_c": {"type": ua.VariantType.Double, "initial": 0.0},
         "pza_miel_final": {"type": ua.VariantType.Double, "initial": 0.0},
-        # Brix (BX)
         "bx_masa_c": {"type": ua.VariantType.Double, "initial": 0.0},
         "bx_cristal_des": {"type": ua.VariantType.Double, "initial": 0.0},
         "bx_nutsch_c": {"type": ua.VariantType.Double, "initial": 0.0},
@@ -126,12 +165,9 @@ NODE_STRUCTURE = {
         "bx_sirope": {"type": ua.VariantType.Double, "initial": 0.0},
         "bx_del_licor": {"type": ua.VariantType.Double, "initial": 0.0},
         "bx_meladura": {"type": ua.VariantType.Double, "initial": 0.0},
-        # Otros
         "pol_azuc": {"type": ua.VariantType.Double, "initial": 0.0},
         "sol_tota_hda_azu": {"type": ua.VariantType.Double, "initial": 0.0}
     },
-    
-    # Resultados de análisis (métricas calculadas)
     "analysis_results": {
         "id": {"type": ua.VariantType.Int64, "initial": 0},
         "time": {"type": ua.VariantType.String, "initial": ""},
@@ -149,7 +185,22 @@ NODE_STRUCTURE = {
     }
 }
 
-print("🚀 INICIANDO SERVIDOR OPC UA MULTI-FÁBRICA...")
+# ========================================
+# TABLAS DE PARAMETRIZACIÓN (Nodos Dinámicos)
+# ========================================
+PARAMETRIZATION_TABLES = [
+    "crystals_data_parametrization",
+    "crystals_data_parametrization_ma",
+    "crystals_data_parametrization_cv",
+    "crystals_data_parametrization_nw_params",
+    "laboratory_parametrization",
+    "laboratory_calculated_refino_parametrization",
+    "laboratory_calculated_masa_a_parametrization",
+    "laboratory_calculated_masa_b_parametrization",
+    "laboratory_calculated_masa_c_parametrization"
+]
+
+print("🚀 INICIANDO SERVIDOR OPC UA MULTI-FÁBRICA CON PARAMETRIZACIÓN DINÁMICA...")
 
 # Obtener todas las fábricas
 print("\n🏭 Consultando fábricas en base de datos...")
@@ -168,14 +219,11 @@ server.set_server_name("CrystalsMultiFactoryOPCUAServer")
 namespace = server.register_namespace("CrystalsNamespace")
 print(f"\n📝 Namespace registrado: {namespace}")
 
-# Obtener nodo raíz de objetos
+# Obtener nodo raíz
 objects = server.get_objects_node()
 
-# ========================================
-# CREAR NODOS PARA TODAS LAS FÁBRICAS
-# ========================================
-created_nodes = {}  # {factory_code: {table_name: {column_name: node}}}
-node_values_cache = {}  # {factory_code: {table_name: {column_name: value}}}
+# Crear nodos para cada fábrica
+created_nodes = {}
 total_nodes = 0
 
 for factory in ALL_FACTORIES:
@@ -185,26 +233,20 @@ for factory in ALL_FACTORIES:
     
     print(f"\n🏭 Creando nodos para fábrica: {factory_code} (ID={factory_id}, {factory_name})")
     
+    # Crear objeto de fábrica
+    factory_obj = objects.add_object(namespace, factory_code)
     created_nodes[factory_code] = {}
-    node_values_cache[factory_code] = {}
     
+    # 1. TABLAS REGULARES (6 tablas con columnas fijas)
     for table_name, columns in NODE_STRUCTURE.items():
-        print(f"  📊 Tabla: {table_name}")
-        
-        # Crear objeto para la tabla de esta fábrica
-        # Ejemplo: ALTA_laboratory_data
-        factory_table_name = f"{factory_code}_{table_name}"
-        table_obj = objects.add_object(namespace, factory_table_name)
-        
+        table_obj = factory_obj.add_object(namespace, table_name)
         created_nodes[factory_code][table_name] = {}
-        node_values_cache[factory_code][table_name] = {}
         
+        print(f"  📊 Tabla: {table_name}")
         for column_name, config in columns.items():
-            # Crear NodeId con prefijo de fábrica: ns=2;s=ALTA.table.column
             node_id_string = f"{factory_code}.{table_name}.{column_name}"
             node_id = ua.NodeId(node_id_string, namespace)
             
-            # Crear variable con tipo y valor inicial
             var = table_obj.add_variable(
                 node_id,
                 column_name,
@@ -212,110 +254,58 @@ for factory in ALL_FACTORIES:
                 config["type"]
             )
             var.set_writable()
-            
             created_nodes[factory_code][table_name][column_name] = var
-            node_values_cache[factory_code][table_name][column_name] = config["initial"]
             total_nodes += 1
         
         print(f"    ✅ {len(columns)} campos creados")
+    
+    # 2. TABLAS DE PARAMETRIZACIÓN (9 tablas con nodos dinámicos)
+    for param_table in PARAMETRIZATION_TABLES:
+        dynamic_nodes = get_parametrization_nodes_for_factory(param_table, factory_id)
+        
+        if dynamic_nodes:
+            table_obj = factory_obj.add_object(namespace, param_table)
+            created_nodes[factory_code][param_table] = {}
+            
+            print(f"  📊 Tabla: {param_table} (parametrización)")
+            for node_name, config in dynamic_nodes.items():
+                node_id_string = f"{factory_code}.{param_table}.{node_name}"
+                node_id = ua.NodeId(node_id_string, namespace)
+                
+                var = table_obj.add_variable(
+                    node_id,
+                    node_name,
+                    config["initial"],
+                    config["type"]
+                )
+                var.set_writable()
+                created_nodes[factory_code][param_table][node_name] = var
+                total_nodes += 1
+            
+            print(f"    ✅ {len(dynamic_nodes)} nodos dinámicos creados")
+        else:
+            print(f"  ⏭️  Tabla: {param_table} (sin datos de parametrización)")
 
 print(f"\n🎯 Resumen de creación:")
 print(f"   - Fábricas: {len(ALL_FACTORIES)}")
-print(f"   - Tablas por fábrica: {len(NODE_STRUCTURE)}")
-print(f"   - Nodos totales: {total_nodes} ({len(ALL_FACTORIES)} × {total_nodes // len(ALL_FACTORIES)} campos)")
+print(f"   - Tablas regulares: {len(NODE_STRUCTURE)}")
+print(f"   - Tablas parametrización: {len(PARAMETRIZATION_TABLES)}")
+print(f"   - Nodos totales: {total_nodes}")
 print(f"   - Endpoint: opc.tcp://0.0.0.0:4840")
 print(f"   - Namespace: {namespace}")
 
-# Iniciar servidor
-server.start()
 print("\n✅ Servidor OPC UA multi-fábrica iniciado correctamente")
 
-# ========================================
-# MONITOREO DE CAMBIOS EN TIEMPO REAL
-# ========================================
-try:
-    print("\n🔍 Iniciando monitoreo activo de cambios...")
-    print("💡 Los cambios se mostrarán en TIEMPO REAL cuando ocurran\n")
-    
-    monitor_count = 0
-    last_report_time = datetime.now()
-    changes_detected = 0
-    
-    while True:
-        monitor_count += 1
-        timestamp = datetime.now()
-        changes_in_this_cycle = []
-        
-        # Revisar TODOS los nodos de TODAS las fábricas
-        for factory_code, factory_tables in created_nodes.items():
-            for table_name, table_nodes in factory_tables.items():
-                for column_name, node in table_nodes.items():
-                    try:
-                        current_value = node.get_value()
-                        cached_value = node_values_cache[factory_code][table_name][column_name]
-                        
-                        # Detectar cambio
-                        if current_value != cached_value:
-                            changes_detected += 1
-                            # Actualizar cache
-                            node_values_cache[factory_code][table_name][column_name] = current_value
-                            
-                            # Formatear valor
-                            if isinstance(current_value, float):
-                                value_str = f"{current_value:.2f}"
-                            else:
-                                value_str = str(current_value)
-                            
-                            # Registrar cambio
-                            change_info = {
-                                "factory": factory_code,
-                                "table": table_name,
-                                "column": column_name,
-                                "old_value": cached_value,
-                                "new_value": current_value,
-                                "value_str": value_str
-                            }
-                            changes_in_this_cycle.append(change_info)
-                            
-                    except Exception as e:
-                        # Ignorar errores silenciosamente
-                        pass
-        
-        # Mostrar cambios EN TIEMPO REAL
-        if changes_in_this_cycle:
-            print(f"\n🔔 [{timestamp.strftime('%H:%M:%S')}] ¡CAMBIOS DETECTADOS!")
-            print("━" * 70)
-            for change in changes_in_this_cycle:
-                old_val = change['old_value']
-                
-                # Formatear valor anterior
-                if isinstance(old_val, float):
-                    old_str = f"{old_val:.2f}"
-                else:
-                    old_str = str(old_val)
-                
-                print(f"  🏭 {change['factory']}.{change['table']}.{change['column']}")
-                print(f"     Anterior: {old_str} → Nuevo: {change['value_str']}")
-            
-            print(f"\n✅ Total de cambios en este ciclo: {len(changes_in_this_cycle)}")
-            print(f"📊 Total acumulado: {changes_detected} cambios desde el inicio")
-            print("━" * 70)
-        
-        # Reporte periódico de estado (cada 2 minutos)
-        if (timestamp - last_report_time).seconds >= 120:
-            print(f"\n📊 [{timestamp.strftime('%H:%M:%S')}] Reporte de estado:")
-            print(f"   ⏱️  Tiempo activo: ~{monitor_count * 2} segundos")
-            print(f"   🔄 Total de cambios detectados: {changes_detected}")
-            print(f"   🏭 Fábricas monitoreadas: {len(ALL_FACTORIES)}")
-            print(f"   📊 Nodos totales: {total_nodes}")
-            last_report_time = timestamp
-        
-        # Esperar 2 segundos antes del próximo ciclo
-        time.sleep(2)
+# Iniciar servidor
+server.start()
 
+try:
+    print("\n🔍 Servidor en ejecución. Presiona Ctrl+C para detener...")
+    while True:
+        time.sleep(1)
+        
 except KeyboardInterrupt:
-    print("\n\n🛑 Cerrando servidor OPC UA...")
+    print("\n🛑 Deteniendo servidor...")
 finally:
     server.stop()
-    print("✅ Servidor cerrado correctamente")
-    print(f"📊 Total de cambios procesados: {changes_detected}")
+    print("✅ Servidor detenido correctamente")
