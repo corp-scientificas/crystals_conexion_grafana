@@ -94,6 +94,11 @@ BASE_TAGS = [
     {"table": "analysis_results", "field": "elongated_crystals", "proceso": "resultados_analisis", "unidad": "percent"},
     {"table": "analysis_results", "field": "pct_powder", "proceso": "resultados_analisis", "unidad": "percent"},
     {"table": "analysis_results", "field": "historic_report_id", "proceso": "resultados_analisis", "unidad": "count"},
+    {"table": "analysis_results", "field": "calibration_name", "proceso": "resultados_analisis", "unidad": "text"},
+    {"table": "calibrations", "field": "id", "proceso": "calibraciones", "unidad": "count"},
+    {"table": "calibrations", "field": "name", "proceso": "calibraciones", "unidad": "text"},
+    {"table": "calibrations", "field": "active", "proceso": "calibraciones", "unidad": "boolean"},
+    {"table": "calibrations", "field": "factory_id", "proceso": "calibraciones", "unidad": "count"},
 ]
 
 factories = ["alta", "incauca", "laura", "andres", "sebastian"]

@@ -23,59 +23,6 @@ def get_all_factories():
     conn.close()
     return [dict(factory) for factory in factories]
 
-def get_parametrization_nodes_for_factory(table_name, factory_id):
-    """
-    Consulta la base de datos para obtener combinaciones de parameter + categoria
-    y genera nodos dinámicos: tabla.parameter.categoria.from/to
-    
-    Nota: laboratory_parametrization usa 'material' en lugar de 'parameter'
-    """
-    try:
-        partitioned_table = f"{table_name}_p{factory_id}"
-        
-        conn = psycopg2.connect(DATABASE_URL)
-        cursor = conn.cursor(cursor_factory=RealDictCursor)
-        
-        # laboratory_parametrization usa 'material' en lugar de 'parameter'
-        if table_name == "laboratory_parametrization":
-            param_column = "material"
-        else:
-            param_column = "parameter"
-        
-        query = f"""
-            SELECT DISTINCT {param_column} as param_value, categoria 
-            FROM {partitioned_table}
-            WHERE {param_column} IS NOT NULL AND categoria IS NOT NULL
-            ORDER BY {param_column}, categoria
-        """
-        cursor.execute(query)
-        combinations = cursor.fetchall()
-        cursor.close()
-        conn.close()
-        
-        # Generar nodos dinámicos
-        dynamic_nodes = {}
-        
-        for row in combinations:
-            param_value = row['param_value'].strip() if row['param_value'] else ''
-            categoria = row['categoria'].strip().lower() if row['categoria'] else ''
-            
-            if not param_value or not categoria:
-                continue
-            
-            # Crear nodos: parameter.categoria.from/to
-            node_from = f"{param_value}.{categoria}.from"
-            node_to = f"{param_value}.{categoria}.to"
-            
-            dynamic_nodes[node_from] = {"type": ua.VariantType.Double, "initial": 0.0}
-            dynamic_nodes[node_to] = {"type": ua.VariantType.Double, "initial": 0.0}
-        
-        return dynamic_nodes
-        
-    except Exception as e:
-        print(f"⚠️  Error obteniendo nodos de parametrización para {table_name}_p{factory_id}: {e}")
-        return {}
-
 # ========================================
 # ESTRUCTURA BASE DE NODOS (6 TABLAS REGULARES)
 # ========================================
@@ -103,7 +50,9 @@ NODE_STRUCTURE = {
         "pct_object_width": {"type": ua.VariantType.Double, "initial": 0.0},
         "mean_object_width": {"type": ua.VariantType.Double, "initial": 0.0},
         "long_crystals": {"type": ua.VariantType.Int64, "initial": 0},
-        "time": {"type": ua.VariantType.String, "initial": ""}
+        "time": {"type": ua.VariantType.String, "initial": ""},
+        "calibration_id": {"type": ua.VariantType.Int64, "initial": 0},
+        "calibration_name": {"type": ua.VariantType.String, "initial": ""}
     },
     "historic_reports": {
         "id": {"type": ua.VariantType.Int64, "initial": 0},
@@ -181,26 +130,13 @@ NODE_STRUCTURE = {
         "ratio_l_to_w": {"type": ua.VariantType.Float, "initial": 0.0},
         "elongated_crystals": {"type": ua.VariantType.Float, "initial": 0.0},
         "pct_powder": {"type": ua.VariantType.Float, "initial": 0.0},
-        "historic_report_id": {"type": ua.VariantType.Int64, "initial": 0}
+        "historic_report_id": {"type": ua.VariantType.Int64, "initial": 0},
+        "calibration_id": {"type": ua.VariantType.Int64, "initial": 0},
+        "calibration_name": {"type": ua.VariantType.String, "initial": ""}
     }
 }
 
-# ========================================
-# TABLAS DE PARAMETRIZACIÓN (Nodos Dinámicos)
-# ========================================
-PARAMETRIZATION_TABLES = [
-    "crystals_data_parametrization",
-    "crystals_data_parametrization_ma",
-    "crystals_data_parametrization_cv",
-    "crystals_data_parametrization_nw_params",
-    "laboratory_parametrization",
-    "laboratory_calculated_refino_parametrization",
-    "laboratory_calculated_masa_a_parametrization",
-    "laboratory_calculated_masa_b_parametrization",
-    "laboratory_calculated_masa_c_parametrization"
-]
-
-print("🚀 INICIANDO SERVIDOR OPC UA MULTI-FÁBRICA CON PARAMETRIZACIÓN DINÁMICA...")
+print("🚀 INICIANDO SERVIDOR OPC UA MULTI-FÁBRICA...")
 
 # Obtener todas las fábricas
 print("\n🏭 Consultando fábricas en base de datos...")
@@ -259,37 +195,9 @@ for factory in ALL_FACTORIES:
         
         print(f"    ✅ {len(columns)} campos creados")
     
-    # 2. TABLAS DE PARAMETRIZACIÓN (9 tablas con nodos dinámicos)
-    for param_table in PARAMETRIZATION_TABLES:
-        dynamic_nodes = get_parametrization_nodes_for_factory(param_table, factory_id)
-        
-        if dynamic_nodes:
-            table_obj = factory_obj.add_object(namespace, param_table)
-            created_nodes[factory_code][param_table] = {}
-            
-            print(f"  📊 Tabla: {param_table} (parametrización)")
-            for node_name, config in dynamic_nodes.items():
-                node_id_string = f"{factory_code}.{param_table}.{node_name}"
-                node_id = ua.NodeId(node_id_string, namespace)
-                
-                var = table_obj.add_variable(
-                    node_id,
-                    node_name,
-                    config["initial"],
-                    config["type"]
-                )
-                var.set_writable()
-                created_nodes[factory_code][param_table][node_name] = var
-                total_nodes += 1
-            
-            print(f"    ✅ {len(dynamic_nodes)} nodos dinámicos creados")
-        else:
-            print(f"  ⏭️  Tabla: {param_table} (sin datos de parametrización)")
-
 print(f"\n🎯 Resumen de creación:")
 print(f"   - Fábricas: {len(ALL_FACTORIES)}")
 print(f"   - Tablas regulares: {len(NODE_STRUCTURE)}")
-print(f"   - Tablas parametrización: {len(PARAMETRIZATION_TABLES)}")
 print(f"   - Nodos totales: {total_nodes}")
 print(f"   - Endpoint: opc.tcp://0.0.0.0:4840")
 print(f"   - Namespace: {namespace}")

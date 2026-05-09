@@ -1,3 +1,7 @@
 [build]
 builder = "dockerfile"
-dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "/app/exporter -config config.yaml -listen :9100"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
