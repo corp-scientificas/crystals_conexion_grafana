@@ -1,0 +1,39 @@
+groups:
+  - name: opcua.rules
+    interval: 15s
+    rules:
+      - alert: OPCUATagSinDatos
+        expr: absent(crystals_value{alias="numero_valor"})
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sin datos para tag numero_valor"
+          description: "No se recibió crystals_value{alias='numero_valor'} en los últimos 30s"
+
+      - alert: OPCUATagValorFueraRango
+        expr: (crystals_value{alias="numero_valor"} < 0 or crystals_value{alias="numero_valor"} > 100)
+        for: 10s
+        labels:
+            severity: critical
+        annotations:
+            summary: "Valor fuera de rango"
+            description: "Valor {{ $value }} fuera de rango [0,100] para numero_valor"
+
+      - alert: ExporterAltaLatencia
+        expr: histogram_quantile(0.90, sum(rate(exporter_latency_seconds_bucket[1m])) by (le)) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia alta en exporter"
+          description: "P90 de latencia > 0.5s en los últimos 2m"
+
+      - alert: ExporterErroresElevados
+        expr: increase(exporter_errors_total[5m]) > 5
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Errores elevados en exporter"
+          description: ">5 errores en lecturas OPC UA en 5m"
